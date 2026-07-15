@@ -1,0 +1,16 @@
+# Grundner Instellingen – voorbeeldwaarden
+# Neem deze over op de pagina "Grundner Instellingen" in Business Central.
+
+Sneltab            Veld                          Voorbeeldwaarde
+-----------------  ----------------------------  ---------------------------------
+Azure Blob Storage Azure Storage-account         maiburgstorage
+Azure Blob Storage Azure Container               grundner-communication
+Azure Blob Storage Azure SAS-token               sv=2024-11-04&ss=b&srt=co&sp=rwdlac&se=2027-01-01T00:00:00Z&sig=VOORBEELD
+Artikelen          Dekplaat artikelnr.           DEKPLAAT
+Artikelen          Afdekkarton artikelnr.        AFDEKKARTON
+Label              Label X-positie               550
+Label              Label Y-positie               800
+Overig             Standaard uitvoerplaatsnr.    1
+
+# Let op: het SAS-token hierboven is een VOORBEELD en werkt niet.
+# Genereer een echt token in de Azure Portal / Storage Explorer (zonder de '?').

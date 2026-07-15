@@ -1,0 +1,34 @@
+{
+  "id": "a3e4571a-dccc-4eed-8a2a-3e38cd0668c8",
+  "name": "Maiburg Grundner storage interface",
+  "publisher": "VBS",
+  "version": "28.0.260715.0",
+  "brief": "",
+  "description": "Maiburg platenmagazijn koppeling",
+  "privacyStatement": "",
+  "EULA": "",
+  "help": "",
+  "url": "https://www.maiburg.nl/",
+  "logo": "media/Logo-Maiburg.jpg",
+  "dependencies": [],
+  "screenshots": [],
+  "application": "28.1.0.0",
+  "platform": "28.0.0.0",
+  "idRanges": [
+    {
+      "from": 51100,
+      "to": 51149
+    }
+  ],
+  "resourceExposurePolicy": {
+       "allowDebugging": true,
+       "allowDownloadingSource": false,
+       "includeSourceInSymbolFile": false,
+       "applyToDevExtension": true
+  },
+  "runtime": "16.0",
+  "features": [
+    "NoImplicitWith", 
+    "TranslationFile"
+  ]
+}
