@@ -2,7 +2,7 @@ tableextension 51103 "Grundner Whse. Act. Line Ext" extends "Warehouse Activity 
 {
     fields
     {
-        field(50100; "Grundner Sequence No."; Integer)
+        field(51100; "Grundner Sequence No."; Integer)
         {
             Caption = 'Grundner Sequence No.';
             DataClassification = CustomerContent;

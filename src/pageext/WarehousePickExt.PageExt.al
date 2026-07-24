@@ -15,7 +15,7 @@ pageextension 51102 "Grundner Whse. Pick Ext" extends "Warehouse Pick"
                     Caption = 'Send order to board warehouse';
                     Image = SendTo;
                     ToolTip = 'Sends the pick order to the Grundner board warehouse.';
-                    Enabled = CanBeSent;
+                    Enabled = not Rec."Grundner Sent";
 
                     trigger OnAction()
                     var
@@ -66,17 +66,26 @@ pageextension 51102 "Grundner Whse. Pick Ext" extends "Warehouse Pick"
                 }
             }
         }
+        addlast(Promoted)
+        {
+            group(Category_Grundner)
+            {
+                Caption = 'Grundner Board Warehouse';
+
+                actionref(SendToBoardWarehouse_Promoted; SendToBoardWarehouse)
+                {
+                }
+                actionref(ResetSent_Promoted; ResetSent)
+                {
+                }
+                actionref(AdjustSequence_Promoted; AdjustSequence)
+                {
+                }
+            }
+        }
     }
 
     var
-        CanBeSent: Boolean;
         ResetQst: Label 'Are you sure you want to reset the sent status? The order can then be sent again.';
         ResetMsg: Label 'The sent status has been reset. The order can be sent again.';
-
-    trigger OnAfterGetCurrRecord()
-    var
-        GrundnerShipment: Codeunit "Grundner Shipment";
-    begin
-        CanBeSent := GrundnerShipment.CanBeSent(Rec);
-    end;
 }

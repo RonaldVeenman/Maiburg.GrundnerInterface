@@ -50,4 +50,34 @@ page 51105 "Grundner Order Lines Sub"
             }
         }
     }
+
+    actions
+    {
+        area(Processing)
+        {
+            action(PrintLabel)
+            {
+                ApplicationArea = All;
+                Caption = 'Print Label';
+                Image = Print;
+                ToolTip = 'Prints the Grundner label of this line to screen, so it can be reviewed and printed manually.';
+
+                trigger OnAction()
+                var
+                    LogLine: Record "Grundner Pick Log Line";
+                    GrundnerLabel: Report "Grundner Label";
+                begin
+                    LogLine.SetRange("Entry No.", Rec."Entry No.");
+                    if LogLine.IsEmpty() then
+                        Error(NoLabelLineErr);
+
+                    GrundnerLabel.SetTableView(LogLine);
+                    GrundnerLabel.RunModal();
+                end;
+            }
+        }
+    }
+
+    var
+        NoLabelLineErr: Label 'There is no line selected to print a label for.';
 }

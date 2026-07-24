@@ -2,19 +2,19 @@ tableextension 51102 "Grundner Whse. Act. Hdr Ext" extends "Warehouse Activity H
 {
     fields
     {
-        field(50100; "Grundner Sent"; Boolean)
+        field(51100; "Grundner Sent"; Boolean)
         {
             Caption = 'Sent to Board Warehouse';
             DataClassification = CustomerContent;
             Editable = false;
         }
-        field(50101; "Grundner Sent On"; DateTime)
+        field(51101; "Grundner Sent On"; DateTime)
         {
             Caption = 'Sent On';
             DataClassification = CustomerContent;
             Editable = false;
         }
-        field(50102; "Grundner Sent By"; Code[50])
+        field(51102; "Grundner Sent By"; Code[50])
         {
             Caption = 'Sent By';
             DataClassification = EndUserIdentifiableInformation;

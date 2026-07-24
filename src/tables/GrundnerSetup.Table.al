@@ -5,10 +5,19 @@ table 51103 "Grundner Setup"
 
     fields
     {
-        field(1; "Primary Key"; Code[10])
+        field(1; "Location Code"; Code[10])
         {
-            Caption = 'Primary Key';
+            Caption = 'Location Code';
+            DataClassification = CustomerContent;
+            TableRelation = Location.Code;
         }
+        field(2; "Bin Code"; Code[10])
+        {
+            Caption = 'Bin Code';
+            DataClassification = CustomerContent;
+            TableRelation = Bin.Code where("Location Code" = field("Location Code"));
+        }
+
         field(10; "Azure Storage Account"; Text[100])
         {
             Caption = 'Azure Storage Account';
@@ -42,28 +51,33 @@ table 51103 "Grundner Setup"
             Caption = 'Label Y Position';
             InitValue = 800;
         }
-        field(40; "Default Output Place No."; Integer)
+        field(40; "Default Output Place Code"; Code[20])
         {
-            Caption = 'Default Output Place No.';
-            MinValue = 0;
-            MaxValue = 255;
+            Caption = 'Default Output Place';
+            TableRelation = "Grundner Output Place"."Code";
+        }
+        field(50; "Stock Query Active"; Boolean)
+        {
+            Caption = 'Stock Query Active';
+            DataClassification = CustomerContent;
         }
     }
 
     keys
     {
-        key(PK; "Primary Key")
+        key(PK; "Location Code", "Bin Code")
         {
             Clustered = true;
         }
     }
 
     /// <summary>
-    /// Retrieves the singleton record and creates it if it does not yet exist.
+    /// Retrieves the first setup record and creates a default (blank key) record
+    /// if none exists yet.
     /// </summary>
     procedure GetOrCreate()
     begin
-        if not Get() then begin
+        if not FindFirst() then begin
             Init();
             Insert(true);
         end;

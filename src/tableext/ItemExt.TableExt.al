@@ -2,7 +2,7 @@ tableextension 51101 "Grundner Item Ext" extends Item
 {
     fields
     {
-        field(50100; "Grundner Type No."; Integer)
+        field(51100; "Grundner Type No."; Integer)
         {
             Caption = 'Grundner Type No.';
             DataClassification = CustomerContent;

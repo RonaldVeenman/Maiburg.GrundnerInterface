@@ -7,6 +7,8 @@ page 51104 "Grundner Pick Line Sequence"
     SourceTable = "Warehouse Activity Line";
     SourceTableView = sorting("Grundner Sequence No.");
     DelayedInsert = true;
+    DeleteAllowed = false;
+    Editable = false;
 
     layout
     {
@@ -26,13 +28,16 @@ page 51104 "Grundner Pick Line Sequence"
             }
             repeater(Lines)
             {
-                Editable = not IsSent;
-
                 field("Grundner Sequence No."; Rec."Grundner Sequence No.")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the sequence of this pick line in the order. A lower number is processed earlier.';
-                    Editable = not IsSent;
+                }
+                field("Item No."; Rec."Item No.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the item number of the pick line.';
+                    Editable = false;
                 }
                 field(Description; Rec.Description)
                 {
@@ -76,11 +81,25 @@ page 51104 "Grundner Pick Line Sequence"
                 Enabled = not IsSent;
 
                 trigger OnAction()
+                var
+                    PrevLine: Record "Warehouse Activity Line";
+                    TempSeqNo: Integer;
                 begin
                     if IsSent then
                         Error(NotEditableErr);
-                    Rec."Grundner Sequence No." -= 10;
+
+                    PrevLine.CopyFilters(Rec);
+                    PrevLine.SetFilter("Grundner Sequence No.", '<%1', Rec."Grundner Sequence No.");
+                    PrevLine.SetCurrentKey("Grundner Sequence No.");
+                    if not PrevLine.FindLast() then
+                        exit;
+
+                    TempSeqNo := Rec."Grundner Sequence No.";
+                    Rec."Grundner Sequence No." := PrevLine."Grundner Sequence No.";
                     Rec.Modify();
+                    PrevLine."Grundner Sequence No." := TempSeqNo;
+                    PrevLine.Modify();
+
                     CurrPage.Update(false);
                 end;
             }
@@ -93,11 +112,25 @@ page 51104 "Grundner Pick Line Sequence"
                 Enabled = not IsSent;
 
                 trigger OnAction()
+                var
+                    NextLine: Record "Warehouse Activity Line";
+                    TempSeqNo: Integer;
                 begin
                     if IsSent then
                         Error(NotEditableErr);
-                    Rec."Grundner Sequence No." += 10;
+
+                    NextLine.CopyFilters(Rec);
+                    NextLine.SetFilter("Grundner Sequence No.", '>%1', Rec."Grundner Sequence No.");
+                    NextLine.SetCurrentKey("Grundner Sequence No.");
+                    if not NextLine.FindFirst() then
+                        exit;
+
+                    TempSeqNo := Rec."Grundner Sequence No.";
+                    Rec."Grundner Sequence No." := NextLine."Grundner Sequence No.";
                     Rec.Modify();
+                    NextLine."Grundner Sequence No." := TempSeqNo;
+                    NextLine.Modify();
+
                     CurrPage.Update(false);
                 end;
             }
@@ -129,6 +162,23 @@ page 51104 "Grundner Pick Line Sequence"
                 end;
             }
         }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(MoveUp_Promoted; MoveUp)
+                {
+                }
+                actionref(MoveDown_Promoted; MoveDown)
+                {
+                }
+                actionref(Renumber_Promoted; Renumber)
+                {
+                }
+            }
+        }
     }
 
     var
@@ -138,22 +188,18 @@ page 51104 "Grundner Pick Line Sequence"
 
     trigger OnOpenPage()
     var
-        Location: Record Location;
         WhseActHeader: Record "Warehouse Activity Header";
-        FilterList: TextBuilder;
+        GrundnerSetupMgt: Codeunit "Grundner Setup Mgt.";
+        LocationFilter: Text;
         DocNo: Code[20];
+        NoBoardWarehouseMsg: Label 'No board warehouse locations are configured. Set this up in Grundner Setup first.';
+        NoTakeLinesMsg: Label 'No Take lines were found for this order on a Grundner board warehouse location. Check the Action Type and Location Code on the warehouse activity lines.';
     begin
         // Limit to pick lines on board warehouse locations (Take lines)
-        Location.SetRange("Grundner Board Warehouse", true);
-        if Location.FindSet() then
-            repeat
-                if FilterList.Length() > 0 then
-                    FilterList.Append('|');
-                FilterList.Append(Location.Code);
-            until Location.Next() = 0;
+        LocationFilter := GrundnerSetupMgt.GetBoardWarehouseLocationFilter();
 
-        if FilterList.Length() > 0 then
-            Rec.SetFilter("Location Code", FilterList.ToText())
+        if LocationFilter <> '' then
+            Rec.SetFilter("Location Code", LocationFilter)
         else
             Rec.SetRange("Location Code", '~');
 
@@ -165,6 +211,12 @@ page 51104 "Grundner Pick Line Sequence"
             if WhseActHeader.Get(Rec.GetRangeMin("Activity Type"), DocNo) then
                 IsSent := WhseActHeader."Grundner Sent";
         end;
+
+        if Rec.IsEmpty() then
+            if LocationFilter = '' then
+                Message(NoBoardWarehouseMsg)
+            else
+                Message(NoTakeLinesMsg);
     end;
 
     trigger OnAfterGetRecord()

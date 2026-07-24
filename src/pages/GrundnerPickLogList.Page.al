@@ -87,6 +87,7 @@ page 51101 "Grundner Sent Orders"
                 Caption = 'Adjust sequence';
                 Image = SortAscending;
                 ToolTip = 'Opens the screen to adjust the sequence of the pick lines.';
+                Enabled = false;
 
                 trigger OnAction()
                 var
@@ -98,6 +99,23 @@ page 51101 "Grundner Sent Orders"
                     PickLineSequence.SetTableView(WhseActLine);
                     PickLineSequence.Run();
                 end;
+            }
+            action(Response)
+            {
+                ApplicationArea = All;
+                Caption = 'Response';
+                Image = ShowList;
+                ToolTip = 'Opens the response received from the board warehouse for the selected order.';
+                RunObject = page "Grundner Response List";
+                RunPageLink = "Job No." = field("Job No.");
+            }
+            action(StockOverview)
+            {
+                ApplicationArea = All;
+                Caption = 'Query stock';
+                Image = Item;
+                ToolTip = 'Opens the stock overview of the board warehouse.';
+                RunObject = page "Grundner Stock List";
             }
         }
     }

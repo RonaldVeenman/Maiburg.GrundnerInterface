@@ -163,6 +163,71 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Pick Log Line - Field Type No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2494465816 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Grundner Response Log</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Response Log - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2494465816 - Field 83221844 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delivery Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Response Log - Field Delivery Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2494465816 - Field 1819850387 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delivery Time</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Response Log - Field Delivery Time - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2494465816 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Response Log - Field Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2494465816 - Field 293070022 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Finished</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Response Log - Field Finished - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2494465816 - Field 1908272084 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Response Log - Field Job No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2494465816 - Field 31661685 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Output Place No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Response Log - Field Output Place No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2494465816 - Field 482711205 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Processed On</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Response Log - Field Processed On - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2494465816 - Field 1820807201 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity Delivered</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Response Log - Field Quantity Delivered - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2494465816 - Field 513339096 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Response Log - Field Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2494465816 - Field 513339096 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Processed,Variance,Error</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Response Log - Field Status - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 2494465816 - Field 3378909553 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Grundner Type No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Response Log - Field Type No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2494465816 - Field 2069946477 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Variance Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Response Log - Field Variance Description - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1008854168 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Grundner Setup</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -183,6 +248,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Setup - Field Azure Storage Account - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1008854168 - Field 2814799924 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bin Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Setup - Field Bin Code - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1008854168 - Field 1326066087 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Cover Board Item No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -193,10 +263,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Setup - Field Cover Carton Item No. - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 1008854168 - Field 333317196 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Default Output Place No.</source>
+        <trans-unit id="Table 1008854168 - Field 4226661582 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Default Output Place</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Setup - Field Default Output Place No. - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Setup - Field Default Output Place Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1008854168 - Field 16120761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Label X Position</source>
@@ -208,10 +278,95 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Setup - Field Label Y Position - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 1008854168 - Field 1663593181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Primary Key</source>
+        <trans-unit id="Table 1008854168 - Field 2161572060 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Location Code</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Setup - Field Primary Key - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Setup - Field Location Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1008854168 - Field 954372234 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Stock Query Active</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Setup - Field Stock Query Active - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 282311533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Grundner Stock</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Stock - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 282311533 - Field 1759525299 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Available Stock</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Stock - Field Available Stock - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 282311533 - Field 1300675667 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BC Stock</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Stock - Field BC Stock - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 282311533 - Field 2814799924 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bin</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Stock - Field Bin Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 282311533 - Field 568743302 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Stock - Field Item No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 282311533 - Field 735262372 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Query</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Stock - Field Last Query - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 282311533 - Field 1881551368 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Length</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Stock - Field Length - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 282311533 - Field 2161572060 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Storage Location</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Stock - Field Location Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 282311533 - Field 2191324928 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Material Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Stock - Field Material Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 282311533 - Field 22931450 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Minimum Stock</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Stock - Field Minimum Stock - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 282311533 - Field 1343948808 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reserved Stock</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Stock - Field Reserved Stock - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 282311533 - Field 3583095146 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Thickness</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Stock - Field Thickness - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 282311533 - Field 3378909553 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Grundner Type No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Stock - Field Type No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 282311533 - Field 2704364727 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Variance</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Stock - Field Variance - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 282311533 - Field 4225499095 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Warehouse Stock</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Stock - Field Warehouse Stock - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 282311533 - Field 613790498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Width</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Grundner Stock - Field Width - Property Caption</note>
         </trans-unit>
         <trans-unit id="Codeunit 4025691739 - NamedType 2389531293" size-unit="char" translate="yes" xml:space="preserve">
           <source>Connection to Azure Blob Storage failed. Check the internet connection and the SAS token.</source>
@@ -222,6 +377,11 @@
           <source>Upload failed. Status code: %1. Check the settings in Grundner Setup.</source>
           <note from="Developer" annotates="general" priority="2">%1 = HTTP status code</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Grundner Azure Blob - NamedType HttpErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3508454724 - NamedType 39884288" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Expected %1 boards but %2 were delivered.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = expected quantity, %2 = delivered quantity</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Grundner Response - NamedType VarianceMsg</note>
         </trans-unit>
         <trans-unit id="Codeunit 949833896 - NamedType 2753774760" size-unit="char" translate="yes" xml:space="preserve">
           <source>The Grundner Setup has not yet been configured. Go to Grundner Setup to configure the connection.</source>
@@ -242,6 +402,26 @@
           <source>Order %1 successfully sent to the board warehouse.</source>
           <note from="Developer" annotates="general" priority="2">%1 = job no.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Grundner Shipment - NamedType SuccessMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2872660685 - NamedType 1552572693" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The item %2 used as %1 in the Grundner Setup does not have a Grundner Type No. Set this on the Item Card (Grundner FastTab) first.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = field caption, %2 = item no.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Grundner Shipment - NamedType TypeNoNotSetErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1936605643 - NamedType 3924427549" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No stock response is available yet. Try again later.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Grundner Stock Query - NamedType NoResponseMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1936605643 - NamedType 3571059341" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Stock query completed. %1 board types processed. %2 variances found.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = number of board types, %2 = number of variances</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Grundner Stock Query - NamedType ProcessedMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1936605643 - NamedType 3308031152" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Stock query request sent. Retrieve the response once the machine has answered.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Grundner Stock Query - NamedType RequestSentMsg</note>
         </trans-unit>
         <trans-unit id="Page 1540149872 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Grundner Order Detail</source>
@@ -313,6 +493,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Order Lines Sub - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1603207880 - NamedType 3650223208" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There is no line selected to print a label for.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Order Lines Sub - NamedType NoLabelLineErr</note>
+        </trans-unit>
         <trans-unit id="Page 1603207880 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the item description of this line.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -348,6 +533,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Order Lines Sub - Control Type No. - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 1603207880 - Action 3288048129 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Prints the Grundner label of this line to screen, so it can be reviewed and printed manually.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Order Lines Sub - Action PrintLabel - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1603207880 - Action 3288048129 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Print Label</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Order Lines Sub - Action PrintLabel - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 4139425471 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Grundner Output Places</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -378,6 +573,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Pick Line Sequence - NamedType NotEditableErr</note>
         </trans-unit>
+        <trans-unit id="Page 1398829213 - Method 716454850 - NamedType 17709073" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No board warehouse locations are configured. Set this up in Grundner Setup first.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Pick Line Sequence - Method OnOpenPage - NamedType NoBoardWarehouseMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 1398829213 - Method 716454850 - NamedType 173108642" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No Take lines were found for this order on a Grundner board warehouse location. Check the Action Type and Location Code on the warehouse activity lines.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Pick Line Sequence - Method OnOpenPage - NamedType NoTakeLinesMsg</note>
+        </trans-unit>
         <trans-unit id="Page 1398829213 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the item description of the pick line.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -397,6 +602,11 @@
           <source>Grundner Type No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Pick Line Sequence - Control GrundnerTypeNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1398829213 - Control 568743302 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the item number of the pick line.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Pick Line Sequence - Control Item No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1398829213 - Control 2161572060 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the location of the pick line.</source>
@@ -442,6 +652,81 @@
           <source>Renumber</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Pick Line Sequence - Action Renumber - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1398829213 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Pick Line Sequence - Action Category_Process - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3005082582 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Grundner Response</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Response List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3005082582 - Control 83221844 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the delivery date reported by the machine.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Response List - Control Delivery Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3005082582 - Control 1819850387 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the delivery time reported by the machine.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Response List - Control Delivery Time - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3005082582 - Control 293070022 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether this is the last board of the job.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Response List - Control Finished - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3005082582 - Control 1908272084 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Grundner job number of the delivered order.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Response List - Control Job No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3005082582 - Control 31661685 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the output place where the boards were delivered.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Response List - Control Output Place No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3005082582 - Control 482711205 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the moment the response was processed by Business Central.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Response List - Control Processed On - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3005082582 - Control 1820807201 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the number of boards delivered.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Response List - Control Quantity Delivered - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3005082582 - Control 513339096 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the processing status of the response entry.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Response List - Control Status - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3005082582 - Control 3378909553 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Grundner type number of the delivered board.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Response List - Control Type No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3005082582 - Control 2069946477 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the explanation of a variance or error.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Response List - Control Variance Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3005082582 - Action 2809416448 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Retrieves and processes the response file from the board warehouse.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Response List - Action PollResponse - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3005082582 - Action 2809416448 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Retrieve response</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Response List - Action PollResponse - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3005082582 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Response List - Action Category_Process - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2172608942 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Grundner Sent Orders</source>
@@ -503,6 +788,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Sent Orders - Action AdjustSequence - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2172608942 - Action 2278520725 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Opens the response received from the board warehouse for the selected order.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Sent Orders - Action Response - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2172608942 - Action 2278520725 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Response</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Sent Orders - Action Response - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2172608942 - Action 343433534 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Opens the detail card of the selected order.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -513,85 +808,205 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Sent Orders - Action ShowDetail - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 1008854168 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 2172608942 - Action 2334090389 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Opens the stock overview of the board warehouse.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Sent Orders - Action StockOverview - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2172608942 - Action 2334090389 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Query stock</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Sent Orders - Action StockOverview - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1063214218 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Grundner Setup</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup List - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 1008854168 - NamedType 1388767349" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1063214218 - NamedType 1388767349" size-unit="char" translate="yes" xml:space="preserve">
           <source>Connection to Azure Blob Storage successful.</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup - NamedType ConnectionOkMsg</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup List - NamedType ConnectionOkMsg</note>
         </trans-unit>
-        <trans-unit id="Page 1008854168 - Control 69689117 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Azure Blob Storage</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup - Control AzureBlobStorage - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1008854168 - Control 449736138 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1063214218 - Control 449736138 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the name of the blob container, for example grundner-communication.</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup - Control Azure Container - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup List - Control Azure Container - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 1008854168 - Control 4016938413 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1063214218 - Control 4016938413 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shared Access Signature (SAS) token used for authentication.</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup - Control Azure SAS Token - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup List - Control Azure SAS Token - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 1008854168 - Control 1318839883 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1063214218 - Control 1318839883 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the name of the Azure Storage Account, for example maiburgstorage.</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup - Control Azure Storage Account - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup List - Control Azure Storage Account - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 1008854168 - Control 1554554962 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items</source>
+        <trans-unit id="Page 1063214218 - Control 2814799924 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the bin this setup applies to.</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup - Control Items - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup List - Control Bin Code - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 1008854168 - Control 1326066087 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1063214218 - Control 1326066087 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the item number of the cover board that is sent as the first line.</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup - Control Cover Board Item No. - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup List - Control Cover Board Item No. - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 1008854168 - Control 2959738686 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1063214218 - Control 2959738686 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the item number of the cover carton that is sent as the last line.</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup - Control Cover Carton Item No. - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup List - Control Cover Carton Item No. - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 1008854168 - Control 1457054730 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Label</source>
+        <trans-unit id="Page 1063214218 - Control 4226661582 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the default output place used when the location has none.</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup - Control Label - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup List - Control Default Output Place Code - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 1008854168 - Control 16120761 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1063214218 - Control 16120761 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the X position (in mm) of the label on the board.</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup - Control Label X Position - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup List - Control Label X Position - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 1008854168 - Control 2188372122 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1063214218 - Control 2188372122 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Y position (in mm) of the label on the board.</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup - Control Label Y Position - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup List - Control Label Y Position - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 1008854168 - Control 3448339824 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Other</source>
+        <trans-unit id="Page 1063214218 - Control 2161572060 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the board warehouse storage location this setup applies to.</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup - Control Other - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup List - Control Location Code - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 1008854168 - Control 333317196 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the default output place number used when the location has none.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup - Control Default Output Place No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1008854168 - Action 4263468516 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1063214218 - Action 4263468516 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Tests the connection to Azure Blob Storage by uploading a test file.</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup - Action TestConnection - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup List - Action TestConnection - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 1008854168 - Action 4263468516 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1063214218 - Action 4263468516 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Test connection</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup - Action TestConnection - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup List - Action TestConnection - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1063214218 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Setup List - Action Category_Process - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4249309187 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Grundner Stock</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Stock List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4249309187 - Control 1759525299 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the available stock (warehouse stock minus outstanding picks).</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Stock List - Control Available Stock - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4249309187 - Control 1300675667 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the stock according to the Business Central administration.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Stock List - Control BC Stock - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4249309187 - Control 2814799924 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the bin this stock was reported for.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Stock List - Control Bin Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4249309187 - Control 568743302 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Business Central item linked to the Grundner type number.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Stock List - Control Item No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4249309187 - Control 735262372 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the moment of the most recent stock query.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Stock List - Control Last Query - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4249309187 - Control 1881551368 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the board length in mm.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Stock List - Control Length - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4249309187 - Control 2161572060 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the board warehouse storage location this stock was reported for.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Stock List - Control Location Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4249309187 - Control 2191324928 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the material name as configured in the Grundner system.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Stock List - Control Material Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4249309187 - Control 1343948808 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the number of boards already ordered but not yet picked.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Stock List - Control Reserved Stock - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4249309187 - Control 3583095146 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the board thickness in mm.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Stock List - Control Thickness - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4249309187 - Control 3378909553 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Grundner type number of the board.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Stock List - Control Type No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4249309187 - Control 2704364727 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the difference between the warehouse stock and the Business Central stock.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Stock List - Control Variance - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4249309187 - Control 4225499095 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the current physical stock in the board warehouse.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Stock List - Control Warehouse Stock - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4249309187 - Control 613790498 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the board width in mm.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Stock List - Control Width - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4249309187 - Action 2481976302 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sends a stock query request to the board warehouse.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Stock List - Action QueryStock - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4249309187 - Action 2481976302 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Query stock</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Stock List - Action QueryStock - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4249309187 - Action 3404396559 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Retrieves and processes the stock response from the board warehouse.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Stock List - Action RetrieveResponse - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4249309187 - Action 3404396559 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Retrieve response</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Stock List - Action RetrieveResponse - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4249309187 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Grundner Stock List - Action Category_Process - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2541754592 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Grundner Clear Test Data</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Grundner Clear Test Data - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2541754592 - NamedType 3366217384" size-unit="char" translate="yes" xml:space="preserve">
+          <source>All Grundner custom table data has been deleted.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Grundner Clear Test Data - NamedType CompletedMsg</note>
+        </trans-unit>
+        <trans-unit id="Report 2541754592 - NamedType 750120336" size-unit="char" translate="yes" xml:space="preserve">
+          <source>This will delete all data from the Grundner Pick Log, Pick Log Line, Response Log and Stock tables. The Grundner Setup and Output Place tables are not affected. Do you want to continue?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Grundner Clear Test Data - NamedType ConfirmQst</note>
         </trans-unit>
         <trans-unit id="Report 4054508623 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Grundner Label</source>
@@ -607,21 +1022,6 @@
           <source>Specifies the Grundner type number (1-4095) of this item, used by the board warehouse.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Grundner Item Card Ext - Control Grundner Type No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 2086862853 - Control 3153626152 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
-          <source>Grundner Board Warehouse</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Grundner Location Card Ext - Control GrundnerBoardWarehouse - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 2086862853 - Control 4186710360 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
-          <source>Specifies whether this location is a Grundner board warehouse.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Grundner Location Card Ext - Control Grundner Board Warehouse - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 2086862853 - Control 611404132 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
-          <source>Specifies the default output place number for this board warehouse.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Grundner Location Card Ext - Control Grundner Output Place No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3599525768 - NamedType 1374098168" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3599525768">
           <source>The sent status has been reset. The order can be sent again.</source>
@@ -668,6 +1068,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Grundner Whse. Pick Ext - Action SendToBoardWarehouse - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3599525768 - Action 64313336 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3547390336">
+          <source>Grundner Board Warehouse</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Grundner Whse. Pick Ext - Action Category_Grundner - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 421469657 - NamedType 1440336648" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 421469657">
           <source>The Grundner Type No. must be between 1 and 4095.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -677,16 +1082,6 @@
           <source>Grundner Type No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Grundner Item Ext - Field Grundner Type No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 548477185 - Field 4186710360 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
-          <source>Board Warehouse</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Grundner Location Ext - Field Grundner Board Warehouse - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 548477185 - Field 611404132 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
-          <source>Grundner Output Place No.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Grundner Location Ext - Field Grundner Output Place No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3695095893 - Field 2519252417 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809570257">
           <source>Sent to Board Warehouse</source>

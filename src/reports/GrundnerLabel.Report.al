@@ -4,7 +4,7 @@ report 51100 "Grundner Label"
     UsageCategory = None;
     ApplicationArea = All;
     DefaultLayout = RDLC;
-    RDLCLayout = 'src/reports/GrundnerLabel.rdlc';
+    RDLCLayout = 'src/reports/GrundnerLabel.rdl';
 
     dataset
     {

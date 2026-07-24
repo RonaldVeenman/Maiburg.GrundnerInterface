@@ -2,7 +2,7 @@
 
 > Praktische handleiding om de extensie **Maiburg / Grundner Koppeling** in te
 > richten en volledig te testen. De code is Engelstalig, de schermteksten zijn
-> Nederlands. Objectnummers vallen in het bereik **50100–50149**.
+> Nederlands. Objectnummers vallen in het bereik **51100–51149**.
 
 ---
 
@@ -16,9 +16,10 @@
 6. [Stap 5 – Uitvoerplaatsen vastleggen](#stap-5--uitvoerplaatsen-vastleggen)
 7. [Stap 6 – Locatie als platenmagazijn instellen](#stap-6--locatie-als-platenmagazijn-instellen)
 8. [Stap 7 – Artikelen inrichten](#stap-7--artikelen-inrichten)
-9. [Testplan](#testplan)
-10. [Verwachte bestanden in Azure](#verwachte-bestanden-in-azure)
-11. [Problemen oplossen](#problemen-oplossen)
+9. [Stap 8 – Voorraadquery en terugkoppeling plannen (optioneel)](#stap-8--voorraadquery-en-terugkoppeling-plannen-optioneel)
+10. [Testplan](#testplan)
+11. [Verwachte bestanden in Azure](#verwachte-bestanden-in-azure)
+12. [Problemen oplossen](#problemen-oplossen)
 
 ---
 
@@ -55,6 +56,7 @@ Eenmalig in de **Azure Portal**:
 3. Maak de volgende **virtuele submappen** aan (upload een dummybestand):
    - `outbound/` – bestanden van BC naar de machine
    - `outbound/labels/` – BMP-labelbestanden
+   - `inbound/` – bestanden van de machine naar BC (voorraad, terugkoppeling)
 4. Genereer een **SAS-token** (Account SAS):
    - Allowed services: **Blob**
    - Allowed resource types: **Object** (en Container voor mappen)
@@ -70,7 +72,7 @@ De extensie levert twee permissiesets:
 
 | Permissieset (code) | Voor wie | Rechten |
 |---|---|---|
-| **Grundner Gebruiker** (`Grundner User`) | magazijnmedewerkers | verzenden, volgorde aanpassen, logboek lezen |
+| **Grundner Gebruiker** (`Grundner User`) | magazijnmedewerkers | verzenden, volgorde aanpassen, logboek lezen, voorraad opvragen, terugkoppeling ophalen |
 | **Grundner Beheer** (`Grundner Admin`) | beheerders | + Instellingen beheren, status terugzetten |
 
 Toewijzen via **Gebruikers → selecteer gebruiker → Permissiesets**.
@@ -126,6 +128,38 @@ Open de **Artikelkaart** → sneltab **Grundner**:
   platenmagazijn loopt.
 - Doe dit ook voor het **Dekplaat**- en **Afdekkarton**-artikel uit de
   instellingen.
+
+> Voor de **voorraadquery** (Stap 8) bepaalt BC de eigen voorraad per typenummer
+> op basis van de artikelvoorraad op platenmagazijnlocaties. Het **minimum**
+> waarmee tekorten worden bepaald komt uit het veld **Bestelpunt** (`Reorder
+> Point`) op de artikelkaart.
+
+---
+
+## Stap 8 – Voorraadquery en terugkoppeling plannen (optioneel)
+
+De voorraadquery en de terugkoppeling kunnen handmatig vanaf hun pagina worden
+uitgevoerd, of onbewaakt via een **wachtrij-item** (job queue).
+
+### Handmatig
+
+| Functie | Pagina | Actie |
+|---|---|---|
+| Voorraad opvragen | **Grundner Voorraad** | **Voorraad opvragen** → later **Reactie ophalen** |
+| Terugkoppeling | **Grundner Terugkoppeling** | **Terugkoppeling ophalen** |
+| Aanvulling bekijken | **Grundner Aanvuldashboard** | toont tekorten (minimum vs. magazijnvoorraad) |
+
+### Onbewaakt (job queue)
+
+Zoek op **Wachtrij-items** en maak twee items aan:
+
+| Objecttype | Object-id/naam | Beschrijving |
+|---|---|---|
+| Codeunit | **Grundner Stock Query** | haalt `Stock.csv` uit `inbound`, werkt voorraad bij |
+| Codeunit | **Grundner Response** | haalt `Report_Commissioning.csv` uit `inbound`, verwerkt terugkoppeling |
+
+Stel een passende **herhaling** in (bijv. elke paar minuten). De `OnRun` van beide
+codeunits verwerkt beschikbare inbound-bestanden en verwijdert ze na verwerking.
 
 ---
 
@@ -212,6 +246,33 @@ Open `outbound/output_commissioning.csv` in Azure en controleer:
 | Verzenden met onjuist SAS-token | Verzenden mislukt; logregel met **Status = Fout** en foutmelding |
 | Na fout | Verzendstatus **niet** op "verstuurd" gezet (teruggedraaid) |
 
+### T9 – Voorraadquery
+
+Voorbereiding: minstens één plaatartikel met **Grundner Typenr.** en voorraad op
+een platenmagazijnlocatie. Leg voor de inbound-test een `Stock.csv` klaar in
+`inbound/` (formaat per regel: `typenr;materiaal;lengte;breedte;dikte;`
+`magazijnvoorraad;beschikbaar;gereserveerd;`).
+
+| Stap | Verwacht resultaat |
+|---|---|
+| **Grundner Voorraad** → **Voorraad opvragen** | Melding verstuurd; leeg `outbound/stock_request.csv` in Azure; **Voorraadquery actief** = aan |
+| `Stock.csv` in `inbound/` → **Reactie ophalen** | Werktabel gevuld: één regel per typenr., **BC-voorraad** en **Afwijking** berekend; inbound-bestand verwijderd |
+| Afwijking ≠ 0 | Regel wordt **rood** (Unfavorable) weergegeven |
+| Geen `Stock.csv` aanwezig → **Reactie ophalen** | Melding dat er geen reactie beschikbaar is |
+| **Grundner Aanvuldashboard** openen | Tekort (minimum − magazijnvoorraad) en status **Aanvullen/Voldoende** per type |
+
+### T10 – Terugkoppeling
+
+Voorbereiding: leg een `Report_Commissioning.csv` klaar in `inbound/` met minimaal
+één regel voor een verzonden **Job No.** (`finished = 1` op de laatste regel).
+
+| Stap | Verwacht resultaat |
+|---|---|
+| **Grundner Terugkoppeling** → **Terugkoppeling ophalen** | Per afgeleverde plaat een logregel; inbound-bestand verwijderd |
+| Afgeleverd aantal wijkt af van verwacht | Logregel **Status = Afwijking** met toelichting |
+| Regel met `finished = 1` | Bijbehorende **Grundner Verzonden Opdracht** krijgt status **Bevestigd** |
+| Verzonden Opdracht → actie **Terugkoppeling** | Opent de terugkoppelingsregels voor die order |
+
 ---
 
 ## Verwachte bestanden in Azure
@@ -221,7 +282,10 @@ Open `outbound/output_commissioning.csv` in Azure en controleer:
 | `outbound/` | `connection-test.txt` | bij Test verbinding |
 | `outbound/` | `output_commissioning.csv` | bij verzenden |
 | `outbound/` | `{JobNo}.csv`, `{JobNo}-{n}.csv` | positiebestanden per plaat |
+| `outbound/` | `stock_request.csv` (leeg) | bij Voorraad opvragen |
 | `outbound/labels/` | `{JobNo}_{volgnr}.bmp` | labels per plaat |
+| `inbound/` | `Stock.csv` | door de machine geplaatst; door BC gelezen en verwijderd |
+| `inbound/` | `Report_Commissioning.csv` | door de machine geplaatst; door BC gelezen en verwijderd |
 
 ---
 
@@ -235,6 +299,9 @@ Open `outbound/output_commissioning.csv` in Azure en controleer:
 | Foutmelding "instellingen niet geconfigureerd" | Verplichte velden leeg | Grundner Instellingen volledig invullen |
 | Label zonder adres | Pick niet gekoppeld aan verkooporder | Adres komt alleen uit een verkooporderbron |
 | Machine reageert niet op CSV | Bestand nog in `outbound/`, connector leest niet | Grundner-connector op de magazijn-pc controleren |
+| **Reactie ophalen** blijft leeg | Nog geen `Stock.csv` in `inbound/` | Wachten op de machine of de connector controleren |
+| Terugkoppeling wordt niet verwerkt | `Report_Commissioning.csv` ontbreekt in `inbound/` of `inbound/` bestaat niet | Inbound-map en connector controleren |
+| Voorraadquery blijft "actief" | Reactie nog niet opgehaald | **Reactie ophalen** uitvoeren of job queue plannen |
 
 ---
 

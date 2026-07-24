@@ -8,5 +8,10 @@ permissionset 51101 "Grundner Admin"
     Permissions =
         tabledata "Grundner Setup" = RIMD,
         tabledata "Grundner Output Place" = RIMD,
-        page "Grundner Setup" = X;
+        tabledata "Grundner Pick Log" = D,
+        tabledata "Grundner Pick Log Line" = D,
+        tabledata "Grundner Response Log" = D,
+        tabledata "Grundner Stock" = D,
+        page "Grundner Setup List" = X,
+        report "Grundner Clear Test Data" = X;
 }

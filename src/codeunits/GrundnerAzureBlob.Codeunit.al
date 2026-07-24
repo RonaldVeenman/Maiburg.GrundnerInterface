@@ -6,7 +6,8 @@ codeunit 51102 "Grundner Azure Blob"
     /// <param name="FileName">The name of the file, for example 'output_commissioning.csv'.</param>
     /// <param name="Content">The text content of the file.</param>
     /// <param name="Subfolder">The subfolder within the container, for example 'outbound'.</param>
-    procedure UploadFile(FileName: Text; Content: Text; Subfolder: Text)
+    /// <param name="LocationCode">The board warehouse storage location to resolve the setup for, or blank if not tied to a single location.</param>
+    procedure UploadFile(FileName: Text; Content: Text; Subfolder: Text; LocationCode: Code[10])
     var
         Client: HttpClient;
         RequestMessage: HttpRequestMessage;
@@ -15,7 +16,7 @@ codeunit 51102 "Grundner Azure Blob"
         ContentHeaders: HttpHeaders;
         Url: Text;
     begin
-        Url := BuildBlobUrl(FileName, Subfolder);
+        Url := BuildBlobUrl(FileName, Subfolder, LocationCode);
 
         RequestContent.WriteFrom(Content);
         RequestContent.GetHeaders(ContentHeaders);
@@ -36,7 +37,8 @@ codeunit 51102 "Grundner Azure Blob"
     /// <param name="FileName">The name of the file.</param>
     /// <param name="Content">The binary content as an InStream.</param>
     /// <param name="Subfolder">The subfolder within the container.</param>
-    procedure UploadBinaryFile(FileName: Text; var Content: InStream; Subfolder: Text)
+    /// <param name="LocationCode">The board warehouse storage location to resolve the setup for, or blank if not tied to a single location.</param>
+    procedure UploadBinaryFile(FileName: Text; var Content: InStream; Subfolder: Text; LocationCode: Code[10])
     var
         Client: HttpClient;
         RequestMessage: HttpRequestMessage;
@@ -45,7 +47,7 @@ codeunit 51102 "Grundner Azure Blob"
         ContentHeaders: HttpHeaders;
         Url: Text;
     begin
-        Url := BuildBlobUrl(FileName, Subfolder);
+        Url := BuildBlobUrl(FileName, Subfolder, LocationCode);
 
         RequestContent.WriteFrom(Content);
         RequestContent.GetHeaders(ContentHeaders);
@@ -60,14 +62,72 @@ codeunit 51102 "Grundner Azure Blob"
         SendAndCheck(Client, RequestMessage, ResponseMessage);
     end;
 
-    local procedure BuildBlobUrl(FileName: Text; Subfolder: Text): Text
+    /// <summary>
+    /// Tries to download a text file from Azure Blob Storage.
+    /// </summary>
+    /// <param name="FileName">The name of the file, for example 'Stock.csv'.</param>
+    /// <param name="Subfolder">The subfolder within the container, for example 'inbound'.</param>
+    /// <param name="Content">The downloaded text content when the file exists.</param>
+    /// <param name="LocationCode">The board warehouse storage location to resolve the setup for, or blank if not tied to a single location.</param>
+    /// <returns>True if the file exists and was downloaded, false if it does not exist (HTTP 404).</returns>
+    procedure TryDownloadFile(FileName: Text; Subfolder: Text; var Content: Text; LocationCode: Code[10]): Boolean
+    var
+        Client: HttpClient;
+        ResponseMessage: HttpResponseMessage;
+        Url: Text;
+    begin
+        Content := '';
+        Url := BuildBlobUrl(FileName, Subfolder, LocationCode);
+
+        if not Client.Get(Url, ResponseMessage) then
+            Error(ConnectionErr);
+
+        case ResponseMessage.HttpStatusCode() of
+            200:
+                begin
+                    ResponseMessage.Content().ReadAs(Content);
+                    exit(true);
+                end;
+            404:
+                exit(false);
+            else
+                Error(HttpErr, ResponseMessage.HttpStatusCode());
+        end;
+    end;
+
+    /// <summary>
+    /// Deletes a file from Azure Blob Storage. A missing file (HTTP 404) is treated as success.
+    /// </summary>
+    /// <param name="FileName">The name of the file to delete.</param>
+    /// <param name="Subfolder">The subfolder within the container.</param>
+    /// <param name="LocationCode">The board warehouse storage location to resolve the setup for, or blank if not tied to a single location.</param>
+    procedure DeleteFile(FileName: Text; Subfolder: Text; LocationCode: Code[10])
+    var
+        Client: HttpClient;
+        RequestMessage: HttpRequestMessage;
+        ResponseMessage: HttpResponseMessage;
+        Url: Text;
+    begin
+        Url := BuildBlobUrl(FileName, Subfolder, LocationCode);
+
+        RequestMessage.Method := 'DELETE';
+        RequestMessage.SetRequestUri(Url);
+
+        if not Client.Send(RequestMessage, ResponseMessage) then
+            Error(ConnectionErr);
+
+        if not (ResponseMessage.HttpStatusCode() in [202, 404]) then
+            Error(HttpErr, ResponseMessage.HttpStatusCode());
+    end;
+
+    local procedure BuildBlobUrl(FileName: Text; Subfolder: Text; LocationCode: Code[10]): Text
     var
         GrundnerSetup: Record "Grundner Setup";
         GrundnerSetupMgt: Codeunit "Grundner Setup Mgt.";
         SasToken: Text;
         UrlTok: Label 'https://%1.blob.core.windows.net/%2/%3/%4?%5', Locked = true;
     begin
-        GrundnerSetupMgt.GetSetup(GrundnerSetup);
+        GrundnerSetupMgt.GetSetup(GrundnerSetup, LocationCode);
 
         SasToken := GrundnerSetup."Azure SAS Token";
         if SasToken.StartsWith('?') then

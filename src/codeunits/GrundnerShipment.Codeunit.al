@@ -10,8 +10,8 @@ codeunit 51100 "Grundner Shipment"
     procedure CanBeSent(WarehouseActivityHeader: Record "Warehouse Activity Header"): Boolean
     var
         WhseActLine: Record "Warehouse Activity Line";
-        Location: Record Location;
         Item: Record Item;
+        GrundnerSetupMgt: Codeunit "Grundner Setup Mgt.";
         HasBoardWarehouseLine: Boolean;
     begin
         if WarehouseActivityHeader."Grundner Sent" then
@@ -24,12 +24,11 @@ codeunit 51100 "Grundner Shipment"
             exit(false);
 
         repeat
-            if Location.Get(WhseActLine."Location Code") and Location."Grundner Board Warehouse" then begin
+            if GrundnerSetupMgt.IsBoardWarehouseLocation(WhseActLine."Location Code", WhseActLine."Bin Code") then begin
                 HasBoardWarehouseLine := true;
                 if not Item.Get(WhseActLine."Item No.") then
                     exit(false);
-                if Item."Grundner Type No." <= 0 then
-                    exit(false);
+                Item.TestField("Grundner Type No.");
             end;
         until WhseActLine.Next() = 0;
 
@@ -69,19 +68,21 @@ codeunit 51100 "Grundner Shipment"
         GrundnerSetupMgt: Codeunit "Grundner Setup Mgt.";
         GrundnerAzureBlob: Codeunit "Grundner Azure Blob";
         GrundnerLabelGeneration: Codeunit "Grundner Label Generation";
+        LocationCode: Code[10];
         OutputPlaceNo: Integer;
         CsvText: Text;
     begin
-        GrundnerSetupMgt.GetSetup(GrundnerSetup);
+        LocationCode := GetBoardWarehouseLocationCode(WarehouseActivityHeader);
+        GrundnerSetupMgt.GetSetup(GrundnerSetup, LocationCode);
         OutputPlaceNo := GetOutputPlaceNo(WarehouseActivityHeader, GrundnerSetup);
 
         WriteLogHeader(WarehouseActivityHeader, JobNo, OutputPlaceNo, PickLog);
         BuildOrder(WarehouseActivityHeader, GrundnerSetup, PickLog, JobNo, OutputPlaceNo, CsvText);
 
-        GrundnerAzureBlob.UploadFile('output_commissioning.csv', CsvText, 'outbound');
+        GrundnerAzureBlob.UploadFile('output_commissioning.csv', CsvText, 'outbound', LocationCode);
 
         LogLine.SetRange("Log Entry No.", PickLog."Entry No.");
-        GrundnerLabelGeneration.CreateLabels(JobNo, LogLine);
+        GrundnerLabelGeneration.CreateLabels(JobNo, LogLine, LocationCode);
 
         WarehouseActivityHeader."Grundner Sent" := true;
         WarehouseActivityHeader."Grundner Sent On" := CurrentDateTime();
@@ -137,6 +138,10 @@ codeunit 51100 "Grundner Shipment"
     begin
         CoverBoardType := GetTypeNo(GrundnerSetup."Cover Board Item No.");
         CoverCartonType := GetTypeNo(GrundnerSetup."Cover Carton Item No.");
+        if CoverBoardType <= 0 then
+            Error(TypeNoNotSetErr, GrundnerSetup.FieldCaption("Cover Board Item No."), GrundnerSetup."Cover Board Item No.");
+        if CoverCartonType <= 0 then
+            Error(TypeNoNotSetErr, GrundnerSetup.FieldCaption("Cover Carton Item No."), GrundnerSetup."Cover Carton Item No.");
 
         // Collect pick lines in a temporary buffer, sorted by Grundner Sequence No.
         WhseActLine.SetCurrentKey("Grundner Sequence No.");
@@ -145,7 +150,7 @@ codeunit 51100 "Grundner Shipment"
         WhseActLine.SetRange("Action Type", WhseActLine."Action Type"::Take);
         if WhseActLine.FindSet() then
             repeat
-                if IsBoardWarehouse(WhseActLine."Location Code") then begin
+                if IsBoardWarehouse(WhseActLine."Location Code", WhseActLine."Bin Code") then begin
                     Item.Get(WhseActLine."Item No.");
                     TempBuffer.Init();
                     TempBuffer."Entry No." += 1;
@@ -278,7 +283,7 @@ codeunit 51100 "Grundner Shipment"
         WhseActLine.SetRange("Action Type", WhseActLine."Action Type"::Take);
         if WhseActLine.FindSet() then
             repeat
-                if IsBoardWarehouse(WhseActLine."Location Code") then
+                if IsBoardWarehouse(WhseActLine."Location Code", WhseActLine."Bin Code") then
                     if not Item.Get(WhseActLine."Item No.") or (Item."Grundner Type No." <= 0) then
                         exit(false);
             until WhseActLine.Next() = 0;
@@ -288,27 +293,51 @@ codeunit 51100 "Grundner Shipment"
     local procedure GetOutputPlaceNo(WarehouseActivityHeader: Record "Warehouse Activity Header"; GrundnerSetup: Record "Grundner Setup"): Integer
     var
         WhseActLine: Record "Warehouse Activity Line";
-        Location: Record Location;
+        OutputPlace: Record "Grundner Output Place";
+        GrundnerSetupMgt: Codeunit "Grundner Setup Mgt.";
+        OutputPlaceCode: Code[20];
     begin
         WhseActLine.SetRange("Activity Type", WarehouseActivityHeader.Type);
         WhseActLine.SetRange("No.", WarehouseActivityHeader."No.");
         WhseActLine.SetRange("Action Type", WhseActLine."Action Type"::Take);
         if WhseActLine.FindSet() then
             repeat
-                if Location.Get(WhseActLine."Location Code") and Location."Grundner Board Warehouse" then
-                    if Location."Grundner Output Place No." > 0 then
-                        exit(Location."Grundner Output Place No.");
+                OutputPlaceCode := GrundnerSetupMgt.GetOutputPlaceCode(WhseActLine."Location Code");
+                if (OutputPlaceCode <> '') and OutputPlace.Get(OutputPlaceCode) then
+                    exit(OutputPlace."Output Place No.");
             until WhseActLine.Next() = 0;
-        exit(GrundnerSetup."Default Output Place No.");
+        if OutputPlace.Get(GrundnerSetup."Default Output Place Code") then
+            exit(OutputPlace."Output Place No.");
+        exit(0);
     end;
 
-    local procedure IsBoardWarehouse(LocationCode: Code[10]): Boolean
+    local procedure IsBoardWarehouse(LocationCode: Code[10]; BinCode: Code[10]): Boolean
     var
-        Location: Record Location;
+        GrundnerSetupMgt: Codeunit "Grundner Setup Mgt.";
     begin
-        if not Location.Get(LocationCode) then
-            exit(false);
-        exit(Location."Grundner Board Warehouse");
+        exit(GrundnerSetupMgt.IsBoardWarehouseLocation(LocationCode, BinCode));
+    end;
+
+    /// <summary>
+    /// Determines the board warehouse storage location the pick order is taken
+    /// from, used to resolve the applicable Grundner Setup record. Returns the
+    /// location of the first Take line on a board warehouse location.
+    /// </summary>
+    /// <param name="WarehouseActivityHeader">The pick order to check.</param>
+    /// <returns>The board warehouse storage location code, or blank if none found.</returns>
+    local procedure GetBoardWarehouseLocationCode(WarehouseActivityHeader: Record "Warehouse Activity Header"): Code[10]
+    var
+        WhseActLine: Record "Warehouse Activity Line";
+    begin
+        WhseActLine.SetRange("Activity Type", WarehouseActivityHeader.Type);
+        WhseActLine.SetRange("No.", WarehouseActivityHeader."No.");
+        WhseActLine.SetRange("Action Type", WhseActLine."Action Type"::Take);
+        if WhseActLine.FindSet() then
+            repeat
+                if IsBoardWarehouse(WhseActLine."Location Code", WhseActLine."Bin Code") then
+                    exit(WhseActLine."Location Code");
+            until WhseActLine.Next() = 0;
+        exit('');
     end;
 
     local procedure GetTypeNo(ItemNo: Code[20]): Integer
@@ -346,4 +375,5 @@ codeunit 51100 "Grundner Shipment"
         SuccessMsg: Label 'Order %1 successfully sent to the board warehouse.', Comment = '%1 = job no.';
         FailedErr: Label 'Sending failed: %1', Comment = '%1 = error message';
         NotSendableErr: Label 'This pick order cannot be sent. Check that there are board warehouse lines with a valid Grundner type number and that the order has not yet been sent.';
+        TypeNoNotSetErr: Label 'The item %2 used as %1 in the Grundner Setup does not have a Grundner Type No. Set this on the Item Card (Grundner FastTab) first.', Comment = '%1 = field caption, %2 = item no.';
 }

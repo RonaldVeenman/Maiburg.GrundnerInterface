@@ -1,21 +1,27 @@
-page 51103 "Grundner Setup"
+page 51103 "Grundner Setup List"
 {
     Caption = 'Grundner Setup';
-    PageType = Card;
+    PageType = List;
     ApplicationArea = All;
     UsageCategory = Administration;
     SourceTable = "Grundner Setup";
-    InsertAllowed = false;
-    DeleteAllowed = false;
 
     layout
     {
         area(Content)
         {
-            group(AzureBlobStorage)
+            repeater(Setups)
             {
-                Caption = 'Azure Blob Storage';
-
+                field("Location Code"; Rec."Location Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the board warehouse storage location this setup applies to.';
+                }
+                field("Bin Code"; Rec."Bin Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the bin this setup applies to.';
+                }
                 field("Azure Storage Account"; Rec."Azure Storage Account")
                 {
                     ApplicationArea = All;
@@ -31,11 +37,6 @@ page 51103 "Grundner Setup"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Shared Access Signature (SAS) token used for authentication.';
                 }
-            }
-            group(Items)
-            {
-                Caption = 'Items';
-
                 field("Cover Board Item No."; Rec."Cover Board Item No.")
                 {
                     ApplicationArea = All;
@@ -46,11 +47,6 @@ page 51103 "Grundner Setup"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the item number of the cover carton that is sent as the last line.';
                 }
-            }
-            group(Label)
-            {
-                Caption = 'Label';
-
                 field("Label X Position"; Rec."Label X Position")
                 {
                     ApplicationArea = All;
@@ -61,15 +57,10 @@ page 51103 "Grundner Setup"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Y position (in mm) of the label on the board.';
                 }
-            }
-            group(Other)
-            {
-                Caption = 'Other';
-
-                field("Default Output Place No."; Rec."Default Output Place No.")
+                field("Default Output Place Code"; Rec."Default Output Place Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the default output place number used when the location has none.';
+                    ToolTip = 'Specifies the default output place used when the location has none.';
                 }
             }
         }
@@ -90,18 +81,24 @@ page 51103 "Grundner Setup"
                 var
                     GrundnerAzureBlob: Codeunit "Grundner Azure Blob";
                 begin
-                    GrundnerAzureBlob.UploadFile('connection-test.txt', 'Grundner connection test', 'outbound');
+                    GrundnerAzureBlob.UploadFile('connection-test.txt', 'Grundner connection test', 'outbound', Rec."Location Code");
                     Message(ConnectionOkMsg);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(TestConnection_Promoted; TestConnection)
+                {
+                }
             }
         }
     }
 
     var
         ConnectionOkMsg: Label 'Connection to Azure Blob Storage successful.';
-
-    trigger OnOpenPage()
-    begin
-        Rec.GetOrCreate();
-    end;
 }
