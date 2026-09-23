@@ -84,6 +84,11 @@
             "justification": "name of parameter is identical to a global variable." 
         },
         {
+            "id": "AA0247",
+            "action": "Hidden",
+            "justification": "Use Namespaces to organize your code and isolate it from changes." 
+        },
+        {
             "id": "AA0074",
             "action": "Hidden",
             "justification": "Variable must have suffix from this list" 
