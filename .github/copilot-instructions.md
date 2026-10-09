@@ -5,6 +5,15 @@
 > **Object Overview** table and **Conventions**). Treat this file as the single
 > source of truth for how this extension is structured.
 
+> **Keep the functional change document up to date.** Every functional change
+> (new feature, changed behaviour, removed feature, new/changed page, action, field
+> or rule that a user can notice) must be described in
+> [`docs/Functionele-wijzigingen.md`](../docs/Functionele-wijzigingen.md) **as part of
+> the same change**: update the relevant chapter and add a line (date, short
+> description, chapter) at the top of its **Wijzigingslogboek** table. That document
+> is written in **Dutch** and describes behaviour from a user/key-user point of view
+> (technical details belong in this file).
+
 ## Project
 
 AL extension for **Microsoft Dynamics 365 Business Central** that connects BC to a
@@ -54,6 +63,7 @@ src/
 ├── codeunits/    Business logic (Shipment, Setup Mgt., Azure Blob, Label Generation, Stock Query, Response)
 ├── reports/      MBG Label report
 └── permissionsets/  MBG User / MBG Admin
+docs/             Functionele-wijzigingen.md (functional change document, Dutch) + test plan documents
 translations/     Maiburg.g.xlf (generated) + Maiburg.nl-NL.xlf (Dutch)
 sample-data/      Test master data (master/) + reference output files (outbound/)
                   + reference inbound files (inbound/, preliminary format)
@@ -82,6 +92,7 @@ sample-data/      Test master data (master/) + reference output files (outbound/
 | 51104 | MBG Order Details               | Page (List)    | pages/MBGOrderDetails.Page.al |
 | 51105 | MBG Order Lines Sub             | Page (ListPart)| pages/MBGOrderLinesSub.Page.al |
 | 51106 | MBG Stock List                  | Page (List)    | pages/MBGStockList.Page.al |
+| 51107 | MBG Receipt Lookup              | Page (Card)    | pages/MBGReceiptLookup.Page.al (enter a Vendor Shipment No. + Enter → opens the matching Warehouse Receipt (5768); several matches open the Warehouse Receipts list (7332) filtered; none → message; action to Warehouse Receipts) |
 | 51108 | MBG Response List                | Page (List)    | pages/MBGResponseList.Page.al |
 | 51100 | MBG Location Card Ext           | PageExtension  | pageext/MBGLocationCardExt.PageExt.al (extends "Location Card") |
 | 51101 | MBG Item Card Ext               | PageExtension  | pageext/MBGItemCardExt.PageExt.al |
@@ -138,8 +149,13 @@ is recalculated (via `MBG Setup Mgt.IsBoardWarehouseLocation`) whenever the line
 `Location Code` or `Bin Code` is validated (table extension field `modify` triggers), and on
 insert (`OnBeforeInsertEvent` subscriber), so it also works for lines created by the standard
 pick creation process. The same subscriber also clears `Qty. to Handle`/`Qty. to Handle (Base)`
-to 0 for board warehouse lines on insert, since those lines are only handled once the Grundner
-response confirms delivery (see **Response** below). The Warehouse Activity Header exposes the
+to 0 on insert for board warehouse Take lines (identified by `Location Code`/`Bin Code`) **and**
+their matching Place lines — the Place line's own bin is the destination, not the board
+warehouse, so it's identified instead by `Action Type = Place` combined with
+`MBG Setup Mgt.IsBoardWarehouseItem` (true if the line's item has a `Grundner Type No.`) —
+since both lines are only handled once the Grundner response confirms delivery (see
+**Response** below), and are reset back to 0 again after the pick is registered (see
+**Completed** in **MBG Pick Log status** below). The Warehouse Activity Header exposes the
 board warehouse indicator as a FlowField (`Exist` over lines with the flag set), so both are
 filterable. Both fields are shown on the Warehouse Pick header/subform pages, the Warehouse
 Picks list, and the Whse. Pick Subform.
@@ -181,7 +197,14 @@ connection test).
   - `Completed` — set once the related BC warehouse pick is registered/posted, via the
     `OnAfterRegisterWhseActivity` event subscriber (`MBG Shipment`, subscribes to
     `Codeunit::"Whse.-Activity-Register"`); all `Sent`/`Processed` entries for that Pick No. are
-    moved to `Completed`.
+    moved to `Completed`, and their new `Registered Pick No.` field is filled in with the
+    resulting `Registered Whse. Activity Hdr."No."` (looked up via its `Whse. Activity No.` =
+    the original Pick No., taking the highest/most recent one — registered pick numbers come
+    from their own No. Series). The same subscriber also resets `Qty. to Handle`/`Qty. to Handle
+    (Base)` back to 0 on any remaining board warehouse Take lines and their matching Place
+    lines of that pick (`MBG Shipment.ResetBoardWarehouseQtyToHandle`), so quantities left
+    open by a partial registration aren't mistaken for new deliveries the next time the
+    Grundner response is processed.
   - `Error` — set on a queueing or sending failure (with the error message stored on the entry).
 
   The entry also stores `Location Code` (the resolved board warehouse storage location) so the
@@ -312,13 +335,20 @@ connection test).
   `Report_Commissioning.csv` from `inbound` for each; when found it writes one
   `MBG Response Log` row per delivered board, compares delivered vs. expected
   quantity (`Status = Variance` on mismatch), sets the related Pick Log to
-  `Processed` when `finished = 1`, increases `Qty. to Handle` on the matching source
-  Take line (`Item No.` resolved from the reported Grundner type number, same pick/split, action
-  type Take) by the delivered quantity — capped at `Qty. Outstanding` so it can never exceed
-  what is still outstanding — then deletes the inbound file for that setup. Together with the
-  `Qty. to Handle` clearing on insert (see **Board Warehouse flag** above), this means
-  board warehouse lines only show as handled once (and to the extent) the board warehouse has
-  actually confirmed delivery.
+  `Processed` when `finished = 1`, increases `Qty. to Handle` on both the matching source
+  Take line and its matching Place line (`Item No.` resolved from the reported Grundner type
+  number, same pick/split) by the delivered quantity — capped at each line's own
+  `Qty. Outstanding` so it can never exceed what is still outstanding — then deletes the inbound
+  file for that setup. Together with the `Qty. to Handle` clearing on insert (see **Board
+  Warehouse flag** above), this means board warehouse lines only show as handled once (and to
+  the extent) the board warehouse has actually confirmed delivery.
+- **Test mode (dummy response)**: `MBG Setup` field `Test` (Boolean). When set, `MBG Queue
+  Processor.DoSendQueuedOrder` calls `MBG Response.CreateDummyResponseFile` right after a
+  pick log entry is marked `Sent`, which uploads a fabricated `Report_Commissioning.csv` (one
+  line per log line, delivered in full, only the last line flagged `finished = 1`) to the
+  `inbound` folder for that entry's location — the same folder `PollResponse` downloads the
+  real response from — so the full send/response/register round trip can be exercised without
+  the physical Grundner machine. No dummy file is created when `Test` is not set.
 - **Labels** (`MBG Label Generation`): per board a position CSV to `outbound`
   and a BMP (rendered via report 51100) to `outbound/labels`. The RDL layout
   (`reports/MBGLabel.rdl`) prints a **delivery label**, rotated 90° (`WritingMode

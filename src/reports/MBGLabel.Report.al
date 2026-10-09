@@ -4,7 +4,7 @@ report 51100 "MBG Label"
     UsageCategory = None;
     ApplicationArea = All;
     DefaultLayout = RDLC;
-    RDLCLayout = 'src/reports/GrundnerLabel.rdl';
+    RDLCLayout = 'src/reports/MBGLabel.rdl';
 
     dataset
     {

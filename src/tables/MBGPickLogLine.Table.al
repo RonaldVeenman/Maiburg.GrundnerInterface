@@ -52,13 +52,20 @@ table 51102 "MBG Pick Log Line"
             DataClassification = CustomerContent;
 
             trigger OnValidate()
+            var
+                MBGPickLog: Record "MBG Pick Log";
             begin
                 if "Qty to Split" = 0 then
                     exit;
                 if "Line Type" <> "Line Type"::"Pick Line" then
                     Error(CannotSplitLineTypeErr);
+                if Quantity = 1 then
+                    Error(CannotSplitSingleQtyErr);
                 if ("Qty to Split" < 0) or ("Qty to Split" > Quantity) then
                     Error(InvalidSplitQtyErr, Quantity);
+                MBGPickLog.Get("Log Entry No.");
+                if MBGPickLog.Status <> MBGPickLog.Status::Created then
+                    Error(CannotSplitStatusErr);
             end;
         }
     }
@@ -80,4 +87,6 @@ table 51102 "MBG Pick Log Line"
     var
         CannotSplitLineTypeErr: Label 'Only pick lines can be split off into a new order.';
         InvalidSplitQtyErr: Label 'Enter a quantity between 1 and %1.', Comment = '%1 = maximum quantity available to split off';
+        CannotSplitSingleQtyErr: Label 'This line has a quantity of 1 and cannot be split.';
+        CannotSplitStatusErr: Label 'This order can no longer be split because it has already been sent to the board warehouse.';
 }

@@ -25,6 +25,11 @@ page 51101 "MBG Job Queue"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the related warehouse pick number.';
                 }
+                field("Registered Pick No."; Rec."Registered Pick No.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the number the warehouse pick was registered under.';
+                }
                 field("Split No."; Rec."Split No.")
                 {
                     ApplicationArea = All;
@@ -193,6 +198,8 @@ page 51101 "MBG Job Queue"
                 Caption = 'Resend (test)';
                 Image = SendTo;
                 ToolTip = 'Test action: resets the order to Created so it is offered to the board warehouse again.';
+                Enabled = IsTestMode;
+                Visible = IsTestMode;
 
                 trigger OnAction()
                 var
@@ -261,6 +268,8 @@ page 51101 "MBG Job Queue"
                 Caption = 'Print label (test)';
                 Image = Print;
                 ToolTip = 'Renders the label for this order on screen, for testing the label layout. For testing purposes only.';
+                Enabled = IsTestMode;
+                Visible = IsTestMode;
 
                 trigger OnAction()
                 var
@@ -284,6 +293,8 @@ page 51101 "MBG Job Queue"
                 Caption = 'Delete (Test)';
                 Image = Delete;
                 ToolTip = 'Deletes the selected queue entries and their log lines. For testing purposes only.';
+                Enabled = IsTestMode;
+                Visible = IsTestMode;
 
                 trigger OnAction()
                 var
@@ -321,6 +332,7 @@ page 51101 "MBG Job Queue"
 
     var
         StatusStyle: Text;
+        IsTestMode: Boolean;
         StillProcessingErr: Label 'The board warehouse has not yet picked up the previous order for this location. Try again later.';
         SentMsg: Label 'Order %1 sent to the board warehouse.', Comment = '%1 = job no.';
         SendFailedErr: Label 'Sending failed: %1', Comment = '%1 = error message';
@@ -330,11 +342,14 @@ page 51101 "MBG Job Queue"
 
     trigger OnOpenPage()
     begin
-        Rec.SetFilter(Status, '<>%1', Rec.Status::Processed);
+        //Rec.SetFilter(Status, '<>%1', Rec.Status::Processed);
     end;
 
     trigger OnAfterGetRecord()
+    var
+        GrundnerSetupMgt: Codeunit "MBG Setup Mgt.";
     begin
+        IsTestMode := GrundnerSetupMgt.IsTestModeActive(Rec."Location Code");
         case Rec.Status of
             Rec.Status::Processed, Rec.Status::Completed:
                 StatusStyle := 'Favorable';

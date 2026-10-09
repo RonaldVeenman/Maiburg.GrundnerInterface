@@ -96,6 +96,11 @@ table 51101 "MBG Pick Log"
             Caption = 'Ship-to Country/Region Code';
             TableRelation = "Country/Region";
         }
+        field(29; "Registered Pick No."; Code[20])
+        {
+            Caption = 'Registered Pick No.';
+            TableRelation = "Registered Whse. Activity Hdr."."No." where(Type = const(Pick));
+        }
     }
 
     keys

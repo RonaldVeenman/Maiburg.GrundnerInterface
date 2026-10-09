@@ -648,19 +648,72 @@
         if WarehouseActivityHeader.Type <> WarehouseActivityHeader.Type::Pick then
             exit;
         CompletePickLogEntries(WarehouseActivityHeader."No.");
+        ResetBoardWarehouseQtyToHandle(WarehouseActivityHeader."No.");
     end;
 
     local procedure CompletePickLogEntries(PickNo: Code[20])
     var
         PickLog: Record "MBG Pick Log";
+        RegisteredPickNo: Code[20];
     begin
         PickLog.SetRange("Pick No.", PickNo);
         PickLog.SetFilter(Status, '%1|%2', PickLog.Status::Sent, PickLog.Status::Processed);
-        if PickLog.FindSet(true) then
-            repeat
-                PickLog.Status := PickLog.Status::Completed;
-                PickLog.Modify();
-            until PickLog.Next() = 0;
+        if not PickLog.FindSet(true) then
+            exit;
+
+        RegisteredPickNo := GetRegisteredPickNo(PickNo);
+        repeat
+            PickLog.Status := PickLog.Status::Completed;
+            PickLog."Registered Pick No." := RegisteredPickNo;
+            PickLog."Pick No." := '';
+            PickLog.Modify();
+        until PickLog.Next() = 0;
+    end;
+
+    /// <summary>
+    /// Looks up the number the warehouse pick was registered under, i.e. the most recent
+    /// "Registered Whse. Activity Hdr." created for this pick number (registered pick
+    /// numbers come from their own No. Series, so the highest one is the most recent).
+    /// </summary>
+    /// <param name="PickNo">The warehouse pick number that was just registered.</param>
+    /// <returns>The registered pick number, or blank if none was found.</returns>
+    local procedure GetRegisteredPickNo(PickNo: Code[20]): Code[20]
+    var
+        RegisteredWhseActivityHdr: Record "Registered Whse. Activity Hdr.";
+    begin
+        RegisteredWhseActivityHdr.SetRange(Type, RegisteredWhseActivityHdr.Type::Pick);
+        RegisteredWhseActivityHdr.SetRange("Whse. Activity No.", PickNo);
+        if RegisteredWhseActivityHdr.FindLast() then
+            exit(RegisteredWhseActivityHdr."No.");
+        exit('');
+    end;
+
+    /// <summary>
+    /// Resets Qty. to Handle/Qty. to Handle (Base) back to 0 on any remaining board warehouse
+    /// lines (Take lines, and their matching Place lines) of the pick after registration, so
+    /// quantities left open by a partial registration aren't mistaken for new deliveries the
+    /// next time the Grundner response is processed (see codeunit "MBG Response").
+    /// </summary>
+    /// <param name="PickNo">The warehouse pick that was just registered.</param>
+    local procedure ResetBoardWarehouseQtyToHandle(PickNo: Code[20])
+    var
+        WhseActLine: Record "Warehouse Activity Line";
+        GrundnerSetupMgt: Codeunit "MBG Setup Mgt.";
+    begin
+        WhseActLine.SetRange("Activity Type", WhseActLine."Activity Type"::Pick);
+        WhseActLine.SetRange("No.", PickNo);
+        if not WhseActLine.FindSet(true) then
+            exit;
+        repeat
+            if WhseActLine."Board Warehouse" or
+               ((WhseActLine."Action Type" = WhseActLine."Action Type"::Place) and GrundnerSetupMgt.IsBoardWarehouseItem(WhseActLine."Item No."))
+            then
+                if (WhseActLine."Qty. to Handle" <> 0) or (WhseActLine."Qty. to Handle (Base)" <> 0) then begin
+                    WhseActLine."Qty. to Handle" := 0;
+                    WhseActLine."Qty. to Handle (Base)" := 0;
+                    WhseActLine.Modify();
+                end;
+        until WhseActLine.Next() = 0;
     end;
 
     /// <summary>

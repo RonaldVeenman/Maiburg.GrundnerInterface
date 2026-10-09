@@ -30,10 +30,12 @@ codeunit 51106 "MBG Queue Processor"
     /// <summary>
     /// Sends one queued pick log entry to the Grundner board warehouse: rebuilds the CSV
     /// from its stored log lines, uploads it, creates the BMP labels, and marks the entry
-    /// Sent. Does nothing if an output_commissioning.csv file is still present in the
-    /// outbound folder for this entry's location - the physical board warehouse can only
-    /// process one order at a time. On failure the entry is marked Error with the error
-    /// message.
+    /// Sent. When the entry's board warehouse setup has the Test flag set, also uploads a
+    /// dummy Report_Commissioning.csv response file (see codeunit "MBG Response"), so the
+    /// full round trip can be tested without the physical board warehouse. Does nothing if
+    /// an output_commissioning.csv file is still present in the outbound folder for this
+    /// entry's location - the physical board warehouse can only process one order at a
+    /// time. On failure the entry is marked Error with the error message.
     /// </summary>
     /// <param name="PickLog">The queued pick log entry to send.</param>
     /// <returns>True if the order was sent, false if it is blocked, not queued, or failed.</returns>
@@ -88,6 +90,7 @@ codeunit 51106 "MBG Queue Processor"
         GrundnerShipment: Codeunit "MBG Shipment";
         GrundnerAzureBlob: Codeunit "MBG Azure Blob";
         GrundnerLabelGeneration: Codeunit "MBG Label Generation";
+        GrundnerResponse: Codeunit "MBG Response";
         CsvText: Text;
     begin
         CsvText := GrundnerShipment.BuildCsvFromLog(PickLog);
@@ -101,5 +104,7 @@ codeunit 51106 "MBG Queue Processor"
         PickLog."Sent By" := CopyStr(UserId(), 1, 50);
         PickLog.Status := PickLog.Status::Sent;
         PickLog.Modify();
+
+        GrundnerResponse.CreateDummyResponseFile(PickLog);
     end;
 }

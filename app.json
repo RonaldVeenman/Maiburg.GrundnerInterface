@@ -1,8 +1,8 @@
 {
   "id": "a3e4571a-dccc-4eed-8a2a-3e38cd0668c8",
-  "name": "Maiburg Grundner storage interface",
+  "name": "Maiburg Grundner storage interface (MBG)",
   "publisher": "VBS",
-  "version": "28.0.260921.0",
+  "version": "28.0.261007.0",
   "brief": "",
   "description": "Maiburg platenmagazijn koppeling",
   "privacyStatement": "",

@@ -175,7 +175,7 @@
                 Caption = 'Split order';
                 Image = Split;
                 ToolTip = 'Moves the selected pick lines to a new sub-order that can be sent separately to the board warehouse.';
-                Enabled = not CurrentSplitSent;
+                Enabled = false; // temporarily disabled, not working correctly
 
                 trigger OnAction()
                 var

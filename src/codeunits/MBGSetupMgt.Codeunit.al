@@ -64,6 +64,28 @@
         NotConfiguredErr: Label 'The Grundner Setup has not yet been configured. Go to Grundner Setup to configure the connection.';
 
     /// <summary>
+    /// Determines whether the Grundner Setup resolved for the given board warehouse
+    /// storage location has the Test field enabled. Used to show/enable test-only
+    /// actions. Does not raise an error if no setup is configured (returns false).
+    /// </summary>
+    /// <param name="LocationCode">The board warehouse storage location to resolve the setup for.</param>
+    /// <returns>True if the resolved setup has Test enabled.</returns>
+    procedure IsTestModeActive(LocationCode: Code[10]): Boolean
+    var
+        GrundnerSetup: Record "MBG Setup";
+    begin
+        GrundnerSetup.SetRange(Active, true);
+        if LocationCode <> '' then begin
+            GrundnerSetup.SetRange("Location Code", LocationCode);
+            if not GrundnerSetup.FindFirst() then
+                GrundnerSetup.SetRange("Location Code");
+        end;
+        if not GrundnerSetup.FindFirst() then
+            exit(false);
+        exit(GrundnerSetup."Test Mode");
+    end;
+
+    /// <summary>
     /// Determines whether the given location and bin are configured as a
     /// Grundner board warehouse, i.e. whether a Grundner Setup record exists
     /// for that exact Location Code + Bin Code combination.
@@ -131,13 +153,28 @@
     end;
 
     /// <summary>
+    /// Determines whether the given item is handled by the Grundner board warehouse,
+    /// i.e. whether it has a Grundner Type No. configured.
+    /// </summary>
+    /// <param name="ItemNo">The item to check.</param>
+    /// <returns>True if the item has a Grundner Type No.</returns>
+    procedure IsBoardWarehouseItem(ItemNo: Code[20]): Boolean
+    var
+        Item: Record Item;
+    begin
+        exit(Item.Get(ItemNo) and (Item."Grundner Type No." > 0));
+    end;
+
+    /// <summary>
     /// Defaults the Sequence No. to the Line No. when a new warehouse
     /// activity line is created. Subscribing to OnBeforeInsertEvent (instead of
     /// using an OnInsert trigger on the table extension) ensures this also runs
     /// when lines are created with Insert(false), e.g. by the standard pick
-    /// creation process. Qty. to Handle is cleared for board warehouse lines, since
-    /// they are only handled once the Grundner response confirms delivery (see
-    /// codeunit "Grundner Response").
+    /// creation process. Qty. to Handle is cleared for board warehouse Take lines
+    /// (identified by Location Code/Bin Code) as well as their matching Place lines
+    /// (identified by the item having a Grundner Type No., since the Place line's own
+    /// bin is the destination, not the board warehouse), since they are only handled
+    /// once the Grundner response confirms delivery (see codeunit "Grundner Response").
     /// </summary>
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Activity Line", 'OnBeforeInsertEvent', '', false, false)]
     local procedure OnBeforeInsertWarehouseActivityLine(var Rec: Record "Warehouse Activity Line")
@@ -145,7 +182,9 @@
         if Rec."Sequence No." = 0 then
             Rec."Sequence No." := Rec."Line No.";
         Rec."Board Warehouse" := IsBoardWarehouseLocation(Rec."Location Code", Rec."Bin Code");
-        if Rec."Board Warehouse" then begin
+        if Rec."Board Warehouse" or
+           ((Rec."Action Type" = Rec."Action Type"::Place) and IsBoardWarehouseItem(Rec."Item No."))
+        then begin
             Rec."Qty. to Handle" := 0;
             Rec."Qty. to Handle (Base)" := 0;
         end;

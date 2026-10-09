@@ -31,8 +31,16 @@
     trigger OnAfterGetRecord()
     var
         GrundnerShipment: Codeunit "MBG Shipment";
+        GrundnerSetupMgt: Codeunit "MBG Setup Mgt.";
+        IsBoardWarehouseLine: Boolean;
     begin
-        GrundnerLineLocked := GrundnerShipment.IsSplitLocked(Rec."No.", Rec."Split No.");
+        // Place lines' own bin is the destination, not the board warehouse, so they are
+        // identified by Action Type = Place + a board warehouse item instead of the Board Warehouse flag.
+        IsBoardWarehouseLine := Rec."Board Warehouse" or
+            ((Rec."Action Type" = Rec."Action Type"::Place) and GrundnerSetupMgt.IsBoardWarehouseItem(Rec."Item No."));
+
+        // Lines outside the board warehouse never have a Pick Log entry, so they may never be locked.
+        GrundnerLineLocked := IsBoardWarehouseLine and GrundnerShipment.IsSplitLocked(Rec."No.", Rec."Split No.");
     end;
 
     var

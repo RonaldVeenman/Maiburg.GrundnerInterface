@@ -84,6 +84,11 @@ table 51103 "MBG Setup"
                     Error(ManualNosNotAllowedErr, NoSeries.Code);
             end;
         }
+        field(71; "Test Mode"; Boolean)
+        {
+            Caption = 'Test Mode';
+            DataClassification = CustomerContent;
+        }
     }
 
     keys

@@ -23,6 +23,7 @@ permissionset 51100 "MBG User"
         page "MBG Output Place List" = X,
         page "MBG Stock List" = X,
         page "MBG Response List" = X,
+        page "MBG Receipt Lookup" = X,
         report "MBG Label" = X,
         codeunit "MBG Shipment" = X,
         codeunit "MBG Azure Blob" = X,

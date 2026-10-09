@@ -30,6 +30,70 @@
     end;
 
     /// <summary>
+    /// Simulates the board warehouse's response for a just-sent pick log entry, so the
+    /// full round trip (send, response, register) can be tested without the physical
+    /// Grundner machine. Only runs when the entry's board warehouse setup has the Test
+    /// flag set; uploads a dummy Report_Commissioning.csv - every line delivered in full,
+    /// only the last one flagged Finished - to the inbound folder, the same location
+    /// PollResponse downloads the real response file from.
+    /// </summary>
+    /// <param name="PickLog">The pick log entry that was just sent.</param>
+    procedure CreateDummyResponseFile(PickLog: Record "MBG Pick Log")
+    var
+        GrundnerSetup: Record "MBG Setup";
+        GrundnerSetupMgt: Codeunit "MBG Setup Mgt.";
+        GrundnerAzureBlob: Codeunit "MBG Azure Blob";
+    begin
+        GrundnerSetupMgt.GetSetup(GrundnerSetup, PickLog."Location Code");
+        if not GrundnerSetup."Test Mode" then
+            exit;
+
+        GrundnerAzureBlob.UploadFile(ResponseFileNameTok, BuildDummyResponseCsv(PickLog), 'inbound', PickLog."Location Code");
+    end;
+
+    /// <summary>
+    /// Builds a dummy Report_Commissioning.csv content for a pick log entry: one line per
+    /// log line, delivered in full, with only the last line flagged Finished (= 1).
+    /// </summary>
+    /// <param name="PickLog">The pick log entry to build the dummy response for.</param>
+    local procedure BuildDummyResponseCsv(PickLog: Record "MBG Pick Log"): Text
+    var
+        LogLine: Record "MBG Pick Log Line";
+        CsvText: Text;
+        LineNo: Integer;
+        LineCount: Integer;
+    begin
+        LogLine.SetRange("Log Entry No.", PickLog."Entry No.");
+        LineCount := LogLine.Count();
+        LogLine.SetCurrentKey("Log Entry No.", "Sequence No.");
+        if LogLine.FindSet() then
+            repeat
+                LineNo += 1;
+                CsvText += BuildDummyResponseLine(PickLog."Job No.", LogLine."Type No.", LogLine.Quantity, PickLog."Output Place No.", LogLine."Element ID", LineNo = LineCount) + GetCRLF();
+            until LogLine.Next() = 0;
+        exit(CsvText);
+    end;
+
+    local procedure BuildDummyResponseLine(JobNo: Text[8]; TypeNo: Integer; Quantity: Integer; OutputPlaceNo: Integer; ElementID: Text[14]; Finished: Boolean): Text
+    var
+        LineTok: Label '%1;%2;%3;0;%4;%5;1;%6;;;;0;%7;%8', Locked = true;
+        FinishedFlag: Text[1];
+    begin
+        if Finished then
+            FinishedFlag := '1'
+        else
+            FinishedFlag := '0';
+
+        exit(StrSubstNo(LineTok, JobNo, TypeNo, Quantity, OutputPlaceNo, FinishedFlag, ElementID,
+            Format(Today(), 0, '<Day,2>.<Month,2>.<Year4>'), Format(Time(), 0, '<Hours24,2>:<Minutes,2>:<Seconds,2>')));
+    end;
+
+    local procedure GetCRLF(): Text[2]
+    begin
+        exit(TypeHelper.CRLFSeparator());
+    end;
+
+    /// <summary>
     /// Processes the content of Report_Commissioning.csv. Writes one Grundner Response Log
     /// entry per delivered board and updates the status of the related pick order.
     /// </summary>
@@ -87,22 +151,29 @@
         PickLog: Record "MBG Pick Log";
         PickLogLine: Record "MBG Pick Log Line";
         ExpectedQuantity: Integer;
+        LineFound: Boolean;
     begin
         PickLog.SetRange("Job No.", JobNo);
         if PickLog.FindFirst() then begin
             PickLogLine.SetRange("Log Entry No.", PickLog."Entry No.");
             PickLogLine.SetRange("Type No.", TypeNo);
-            if PickLogLine.FindSet() then
+            LineFound := PickLogLine.FindSet();
+            if LineFound then
                 repeat
                     ExpectedQuantity += PickLogLine.Quantity;
                 until PickLogLine.Next() = 0;
         end;
 
-        if (ExpectedQuantity <> 0) and (ExpectedQuantity <> QuantityDelivered) then begin
+        // no matching pick line for this type means the wrong article was reported, not a quantity mismatch
+        if not LineFound then begin
             ResponseLog.Status := ResponseLog.Status::Variance;
-            ResponseLog."Variance Description" := CopyStr(StrSubstNo(VarianceMsg, ExpectedQuantity, QuantityDelivered), 1, MaxStrLen(ResponseLog."Variance Description"));
+            ResponseLog."Variance Description" := CopyStr(StrSubstNo(UnexpectedTypeMsg, TypeNo, JobNo), 1, MaxStrLen(ResponseLog."Variance Description"));
         end else
-            ResponseLog.Status := ResponseLog.Status::Processed;
+            if ExpectedQuantity <> QuantityDelivered then begin
+                ResponseLog.Status := ResponseLog.Status::Variance;
+                ResponseLog."Variance Description" := CopyStr(StrSubstNo(VarianceMsg, ExpectedQuantity, QuantityDelivered), 1, MaxStrLen(ResponseLog."Variance Description"));
+            end else
+                ResponseLog.Status := ResponseLog.Status::Processed;
     end;
 
     /// <summary>
@@ -129,9 +200,10 @@
     end;
 
     /// <summary>
-    /// Increases Qty. to Handle on the source Take line (cleared when the pick line was
-    /// created, see codeunit "Grundner Setup Mgt.") by the quantity confirmed delivered by
-    /// the board warehouse, capped at Qty. Outstanding so it can never be set too high.
+    /// Increases Qty. to Handle on the source Take line and its matching Place line
+    /// (both cleared when the pick line was created, see codeunit "Grundner Setup Mgt.")
+    /// by the quantity confirmed delivered by the board warehouse, capped at Qty.
+    /// Outstanding so it can never be set too high.
     /// </summary>
     /// <param name="JobNo">The Grundner job number.</param>
     /// <param name="TypeNo">The Grundner type number reported.</param>
@@ -140,8 +212,6 @@
     var
         PickLog: Record "MBG Pick Log";
         Item: Record Item;
-        WhseActLine: Record "Warehouse Activity Line";
-        NewQtyToHandle: Decimal;
     begin
         PickLog.SetRange("Job No.", JobNo);
         if not PickLog.FindFirst() then
@@ -151,11 +221,29 @@
         if not Item.FindFirst() then
             exit;
 
+        UpdateActionLineQtyToHandle(PickLog, Item."No.", Enum::"Warehouse Action Type"::Take, QuantityDelivered);
+        UpdateActionLineQtyToHandle(PickLog, Item."No.", Enum::"Warehouse Action Type"::Place, QuantityDelivered);
+    end;
+
+    /// <summary>
+    /// Increases Qty. to Handle on the warehouse activity line matching the given pick
+    /// order, item and action type (Take or Place) by the delivered quantity, capped at
+    /// Qty. Outstanding so it can never be set too high.
+    /// </summary>
+    /// <param name="PickLog">The Grundner pick log entry the delivery belongs to.</param>
+    /// <param name="ItemNo">The item number reported delivered.</param>
+    /// <param name="ActionType">The warehouse activity line action type to update (Take or Place).</param>
+    /// <param name="QuantityDelivered">The delivered quantity reported by the machine.</param>
+    local procedure UpdateActionLineQtyToHandle(PickLog: Record "MBG Pick Log"; ItemNo: Code[20]; ActionType: Enum "Warehouse Action Type"; QuantityDelivered: Integer)
+    var
+        WhseActLine: Record "Warehouse Activity Line";
+        NewQtyToHandle: Decimal;
+    begin
         WhseActLine.SetRange("Activity Type", WhseActLine."Activity Type"::Pick);
         WhseActLine.SetRange("No.", PickLog."Pick No.");
-        WhseActLine.SetRange("Action Type", WhseActLine."Action Type"::Take);
+        WhseActLine.SetRange("Action Type", ActionType);
         WhseActLine.SetRange("Split No.", PickLog."Split No.");
-        WhseActLine.SetRange("Item No.", Item."No.");
+        WhseActLine.SetRange("Item No.", ItemNo);
         if not WhseActLine.FindFirst() then
             exit;
 
@@ -231,6 +319,8 @@
     end;
 
     var
+        TypeHelper: Codeunit "Type Helper";
         ResponseFileNameTok: Label 'Report_Commissioning.csv', Locked = true;
         VarianceMsg: Label 'Expected %1 boards but %2 were delivered.', Comment = '%1 = expected quantity, %2 = delivered quantity';
+        UnexpectedTypeMsg: Label 'Type No. %1 was not expected on job %2.', Comment = '%1 = Grundner type number, %2 = job number';
 }

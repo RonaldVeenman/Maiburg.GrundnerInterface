@@ -14,6 +14,13 @@ page 51102 "MBG Order Detail"
             {
                 Caption = 'General';
 
+                // Suppresses the platform's automatic display of the primary key ("Entry No.") as a large header number.
+                field("Entry No."; Rec."Entry No.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the entry number.';
+                    Visible = false;
+                }
                 field("Job No."; Rec."Job No.")
                 {
                     ApplicationArea = All;
@@ -25,6 +32,15 @@ page 51102 "MBG Order Detail"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the related warehouse pick number.';
                     Editable = false;
+                    Visible = Rec."Registered Pick No." = '';
+                }
+                field("Registered Pick No."; Rec."Registered Pick No.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the number the warehouse pick was registered under.';
+                    Editable = false;
+                    Visible = Rec."Registered Pick No." <> '';
+
                 }
                 field("Split No."; Rec."Split No.")
                 {
@@ -113,10 +129,36 @@ page 51102 "MBG Order Detail"
                 ApplicationArea = All;
                 Caption = 'Warehouse pick';
                 Image = Document;
-                ToolTip = 'Opens the warehouse pick that this order was sent from.';
+                ToolTip = 'Opens the (still open) warehouse pick that this order was sent from.';
                 Enabled = Rec."Pick No." <> '';
-                RunObject = page "Warehouse Pick";
-                RunPageLink = "No." = field("Pick No.");
+                Visible = Rec."Pick No." <> '';
+
+                trigger OnAction()
+                var
+                    WarehouseActivityHeader: Record "Warehouse Activity Header";
+                begin
+                    WarehouseActivityHeader.SetRange(Type, WarehouseActivityHeader.Type::Pick);
+                    WarehouseActivityHeader.SetRange("No.", Rec."Pick No.");
+                    Page.Run(Page::"Warehouse Pick", WarehouseActivityHeader);
+                end;
+            }
+            action(OpenRegisteredWarehousePick)
+            {
+                ApplicationArea = All;
+                Caption = 'Registered warehouse pick';
+                Image = Document;
+                ToolTip = 'Opens the registered warehouse pick that this order was registered under.';
+                Enabled = Rec."Registered Pick No." <> '';
+                Visible = Rec."Registered Pick No." <> '';
+
+                trigger OnAction()
+                var
+                    RegisteredWhseActivityHeader: Record "Registered Whse. Activity Hdr.";
+                begin
+                    RegisteredWhseActivityHeader.SetRange(Type, RegisteredWhseActivityHeader.Type::Pick);
+                    RegisteredWhseActivityHeader.SetRange("No.", Rec."Registered Pick No.");
+                    Page.Run(Page::"Registered Whse. Picks", RegisteredWhseActivityHeader);
+                end;
             }
             action(SendNow)
             {
@@ -147,7 +189,8 @@ page 51102 "MBG Order Detail"
                 Caption = 'Resend (test)';
                 Image = SendTo;
                 ToolTip = 'Test action: resets the order to Created so it is offered to the board warehouse again.';
-                Enabled = Rec.Status <> Rec.Status::Created;
+                Enabled = IsTestMode and (Rec.Status <> Rec.Status::Created);
+                Visible = IsTestMode;
 
                 trigger OnAction()
                 var
@@ -167,13 +210,38 @@ page 51102 "MBG Order Detail"
                 Caption = 'Process';
 
                 actionref(OpenWarehousePick_Promoted; OpenWarehousePick) { }
+                actionref(OpenRegisteredWarehousePick_Promoted; OpenRegisteredWarehousePick) { }
                 actionref(SendNow_Promoted; SendNow) { }
                 actionref(Resend_Promoted; Resend) { }
             }
         }
     }
 
+    trigger OnAfterGetRecord()
     var
+        GrundnerSetupMgt: Codeunit "MBG Setup Mgt.";
+    begin
+        UpdatePageCaption();
+        IsTestMode := GrundnerSetupMgt.IsTestModeActive(Rec."Location Code");
+    end;
+
+    trigger OnNewRecord(BelowxRec: Boolean)
+    begin
+        UpdatePageCaption();
+    end;
+
+    local procedure UpdatePageCaption()
+    begin
+        if Rec."Job No." <> '' then
+            CurrPage.Caption := StrSubstNo(PageCaptionWithJobNoLbl, Rec."Job No.")
+        else
+            CurrPage.Caption := PageCaptionLbl;
+    end;
+
+    var
+        PageCaptionLbl: Label 'Plate Warehouse Order Detail';
+        PageCaptionWithJobNoLbl: Label 'Plate Warehouse Order Detail: %1', Comment = '%1 = Job No.';
+        IsTestMode: Boolean;
         StillProcessingErr: Label 'The board warehouse has not yet picked up the previous order for this location. Try again later.';
         SentMsg: Label 'Order %1 sent to the board warehouse.', Comment = '%1 = job no.';
         SendFailedErr: Label 'Sending failed: %1', Comment = '%1 = error message';

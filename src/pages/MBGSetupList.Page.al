@@ -72,6 +72,12 @@ page 51103 "MBG Setup List"
                     ApplicationArea = All;
                     ToolTip = 'Specifies whether this setup is active. Only active setups are used to detect board warehouse locations and to resolve the Azure connection.';
                 }
+                field(Test; Rec."Test Mode")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Test Mode';
+                    ToolTip = 'Specifies whether this setup is used for testing purposes.';
+                }
             }
         }
     }
@@ -86,6 +92,8 @@ page 51103 "MBG Setup List"
                 Caption = 'Test connection';
                 Image = Link;
                 ToolTip = 'Tests the connection to Azure Blob Storage by uploading a test file.';
+                Enabled = Rec."Test Mode";
+                Visible = Rec."Test Mode";
 
                 trigger OnAction()
                 var
