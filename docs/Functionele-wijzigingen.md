@@ -207,9 +207,11 @@ De lay-out is voorlopig en wordt in overleg met Maiburg definitief gemaakt.
 
 | Scherm | Aanpassing |
 |--------|------------|
-| **Item Journal** en **Item Reclass. Journal** | Extra, alleen-lezen kolom *Item Description 2* (uit de artikelkaart). |
 | **Bin Contents List** | Extra kolommen *Lot No.* en *Expiration Date* van de laatst geregistreerde magazijnpost voor die locatie, dat vak, artikel en variant. |
-| **Get Sales Orders** (rapport 698) | Verkooporderregels van orders die nog niet de status *Released* hebben, worden niet meegenomen. |
+
+De aanpassingen aan *Item Journal*, *Item Reclass. Journal* en *Get Sales Orders* (rapport 698)
+zijn verplaatst naar de extensie **Maiburg Customizations (MBC)** en worden beschreven in
+`Functionele-wijzigingen.md` van die extensie. Het gedrag is ongewijzigd.
 
 ## 11. Magazijnontvangst zoeken
 
@@ -241,6 +243,7 @@ Nieuwe wijzigingen bovenaan toevoegen, met datum, korte omschrijving en verwijzi
 
 | Datum | Wijziging | Hoofdstuk |
 |-------|-----------|-----------|
+| 2026-10-09 | Versie 28.0.261009.0; de aanpassingen aan *Item Journal*, *Item Reclass. Journal* (*Item Description 2*) en het *Get Sales Orders*-filter verplaatst naar de aparte, onafhankelijke extensie *Maiburg Customizations (MBC)*. Alle Grundner-schermen, inclusief *Bin Contents List*, blijven in deze extensie. Gedrag ongewijzigd. | [10](#10-overige-aanpassingen-aan-standaardschermen) |
 | 2026-10-07 | Nieuwe pagina *Find Warehouse Receipt* (verzendnummer leverancier → magazijnontvangst openen) met actie naar de magazijnontvangsten; Nederlandse vertaling toegevoegd. | [11](#11-magazijnontvangst-zoeken) |
 | 2026-09-23 | Versie 28.0.260923.0; appnaam aangepast naar *Maiburg Grundner storage interface (MBG)*. | – |
 | Eerder | Eerste versie en uitbreidingen: wachtrij met prioriteit en handmatig herordenen, verzenden via wachtrijverwerking, splitsen van opdrachten (vooraf en in de wachtrij), terugkoppeling met *Qty. to Handle*-sturing, vergrendeling van handmatige picks, voorraadvergelijking, afleverlabel, testmodus, *Resend (test)*, *Clear Test Data*, lotnummer/vervaldatum op *Bin Contents List*, *Item Description 2* op artikelboeken, filter op niet-vrijgegeven verkooporders in *Get Sales Orders*. | 2 – 10, 12 |

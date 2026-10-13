@@ -52,11 +52,22 @@ intermediate screen for sequencing and status management.
   *Pickregel*, Cover Board = *Dekplaat*, Cover Carton = *Afdekkarton*,
   Output Place = *Uitvoerplaats*.
 
+## Companion extension: Maiburg Customizations (MBC)
+
+The modifications of standard pages/reports that have **nothing to do with the Grundner
+flow itself** live in the separate, independent extension `Maiburg Customizations (MBC)`
+(repo folder `..\Maiburg.Customizations`, prefix `MBC`, ID range `53100`–`53149`). There is no
+dependency in either direction: this extension must never reference MBC objects and vice versa.
+It contains the page extensions for Item Journal and Item Reclass. Journal, the
+`Item Journal Line` table extension (`Item Description 2`) and the `Get Sales Orders` (698)
+event subscriber. All Grundner-specific page extensions (Location Card, Item Card, Warehouse
+Pick(s), Whse. Pick Subform, Bin Contents List) stay in this extension.
+
 ## Folder structure
 
 ```
 src/
-├── tableext/     Extensions on standard BC tables (Location, Item, Whse. Act. Header/Line)
+├── tableext/     Extensions on standard BC tables (Location, Item, Whse. Act. Header/Line, Bin Content)
 ├── tables/       New tables (Output Place, Pick Log, Pick Log Line, Setup, Stock, Response Log)
 ├── pageext/      Extensions on standard pages (Location Card, Item Card, Warehouse Pick)
 ├── pages/        New pages (lists, cards, listpart, sequence screen, stock, response)
@@ -83,7 +94,6 @@ sample-data/      Test master data (master/) + reference output files (outbound/
 | 51101 | MBG Item Ext                    | TableExtension | tableext/MBGItemExt.TableExt.al |
 | 51102 | MBG Whse. Act. Hdr Ext          | TableExtension | tableext/MBGWhseActHdrExt.TableExt.al |
 | 51103 | MBG Whse. Act. Line Ext         | TableExtension | tableext/MBGWhseActLineExt.TableExt.al |
-| 51104 | MBG Item Journal Line Ext       | TableExtension | tableext/MBGItemJournalLineExt.TableExt.al |
 | 51105 | MBG Bin Content Ext             | TableExtension | tableext/MBGBinContentExt.TableExt.al (extends "Bin Content") |
 | 51100 | MBG Output Place List           | Page (List)    | pages/MBGOutputPlaceList.Page.al |
 | 51101 | MBG Job Queue                   | Page (List)    | pages/MBGJobQueue.Page.al |
@@ -99,9 +109,6 @@ sample-data/      Test master data (master/) + reference output files (outbound/
 | 51102 | MBG Whse. Pick Ext              | PageExtension  | pageext/MBGWhsePickExt.PageExt.al |
 | 51103 | MBG Whse. Pick Subf. Ext        | PageExtension  | pageext/MBGWhsePickSubfExt.PageExt.al (extends "Whse. Pick Subform") |
 | 51104 | MBG Warehouse Picks Ext         | PageExtension  | pageext/MBGWarehousePicksExt.PageExt.al (extends "Warehouse Picks") |
-| 51105 | MBG Item Journal Ext            | PageExtension  | pageext/MBGItemJournalExt.PageExt.al (extends "Item Journal") |
-| 51106 | MBG Item Reclass. Ext           | PageExtension  | pageext/MBGItemReclassExt.PageExt.al (extends "Item Reclass. Journal") |
-| 51107 | MBG Bin Contents List Ext       | PageExtension  | pageext/MBGBinContentsListExt.PageExt.al (extends "Bin Contents List") |
 | 51100 | MBG Shipment                    | Codeunit       | codeunits/MBGShipment.Codeunit.al |
 | 51101 | MBG Setup Mgt.                  | Codeunit       | codeunits/MBGSetupMgt.Codeunit.al |
 | 51102 | MBG Azure Blob                  | Codeunit       | codeunits/MBGAzureBlob.Codeunit.al |
@@ -109,7 +116,6 @@ sample-data/      Test master data (master/) + reference output files (outbound/
 | 51104 | MBG Stock Query                 | Codeunit       | codeunits/MBGStockQuery.Codeunit.al |
 | 51105 | MBG Response                    | Codeunit       | codeunits/MBGResponse.Codeunit.al |
 | 51106 | MBG Queue Processor             | Codeunit       | codeunits/MBGQueueProcessor.Codeunit.al |
-| 51107 | MBG Get Sales Orders Ext        | Codeunit       | codeunits/MBGGetSalesOrdersExt.Codeunit.al (event subscriber on report "Get Sales Orders" (698)) |
 | 51100 | MBG Label                       | Report         | reports/MBGLabel.Report.al (+ reports/MBGLabel.rdl) |
 | 51101 | MBG Clear Test Data             | Report         | reports/MBGClearTestData.Report.al |
 | 51100 | MBG User                        | PermissionSet  | permissionsets/MBGUser.PermissionSet.al |
@@ -132,7 +138,7 @@ sample-data/      Test master data (master/) + reference output files (outbound/
 | Warehouse Activity Line   | Sequence No.                | Integer  | user-defined pick sequence |
 | Warehouse Activity Line   | Board Warehouse             | Boolean  | true if Location Code + Bin Code is a MBG Setup |
 | Warehouse Activity Line   | Split No.                   | Integer  | 0 = main order; >0 groups Take lines into a separately sendable sub-order |
-| Item Journal Line         | Item Description 2          | Text[50] | FlowField, looked up from Item."Description 2"; shown (read-only) on Item Journal and Item Reclass. Journal |
+| Item Journal Line         | — | — | The `Item Description 2` FlowField is no longer part of this extension (moved to `Maiburg Customizations (MBC)`, tableextension 53107, field 53100) |
 
 MBG Pick Log itself also has field `Queue Priority` (Integer) — see **MBG
 Pick Log status** below — and field `Sales Order No.` (Code[20]), resolved in

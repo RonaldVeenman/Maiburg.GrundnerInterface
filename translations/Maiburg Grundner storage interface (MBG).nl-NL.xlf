@@ -543,6 +543,12 @@
           <note from="Developer" annotates="general" priority="2">%1 = HTTP status code</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit MBG Azure Blob - NamedType HttpErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2074327005 - NamedType 3340256184" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Type No. %1 was not expected on job %2.</source>
+          <target>Typenummer %1 werd niet verwacht bij opdracht %2.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Grundner type number, %2 = job number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit MBG Response - NamedType UnexpectedTypeMsg</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2074327005 - NamedType 39884288" size-unit="char" translate="yes" xml:space="preserve">
           <source>Expected %1 boards but %2 were delivered.</source>
           <target>Verwacht %1 platen, maar %2 zijn afgeleverd.</target>
@@ -687,17 +693,17 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page MBG Job Queue - Control Pick No. - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 1913302314 - Control 3419400314 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the number the warehouse pick was registered under.</source>
-          <target>Geeft het nummer weer waaronder de pickopdracht is geregistreerd.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page MBG Job Queue - Control Registered Pick No. - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 1913302314 - Control 544799133 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the position of this order in the send queue. A lower number is sent earlier; use Move up/Move down to change it.</source>
           <target>Geeft de positie van deze opdracht in de verzendwachtrij weer. Een lager nummer wordt eerder verzonden; gebruik Omhoog/Omlaag om dit te wijzigen.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page MBG Job Queue - Control Queue Priority - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1913302314 - Control 3419400314 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the number the warehouse pick was registered under.</source>
+          <target>Geeft het nummer weer waaronder de pickopdracht is geregistreerd.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MBG Job Queue - Control Registered Pick No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1913302314 - Control 376165593 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the user who sent the order.</source>
@@ -969,17 +975,17 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page MBG Order Detail - Control Pick No. - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 2681095017 - Control 3419400314 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the number the warehouse pick was registered under.</source>
-          <target>Geeft het nummer weer waaronder de pickopdracht is geregistreerd.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page MBG Order Detail - Control Registered Pick No. - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2681095017 - Control 544799133 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the position of this order in the send queue. A lower number is sent earlier.</source>
           <target>Geeft de positie van deze opdracht in de verzendwachtrij weer. Een lager nummer wordt eerder verzonden.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page MBG Order Detail - Control Queue Priority - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2681095017 - Control 3419400314 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the number the warehouse pick was registered under.</source>
+          <target>Geeft het nummer weer waaronder de pickopdracht is geregistreerd.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MBG Order Detail - Control Registered Pick No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2681095017 - Control 376165593 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the user who sent the order.</source>
@@ -1023,18 +1029,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page MBG Order Detail - Control LogLines - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2681095017 - Action 2992098884 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Opens the (still open) warehouse pick that this order was sent from.</source>
-          <target>Opent de (nog openstaande) magazijnpick waarvan deze order is verstuurd.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page MBG Order Detail - Action OpenWarehousePick - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2681095017 - Action 2992098884 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Warehouse pick</source>
-          <target>Magazijnpick</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page MBG Order Detail - Action OpenWarehousePick - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 2681095017 - Action 2137944428 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Opens the registered warehouse pick that this order was registered under.</source>
           <target>Opent de geregistreerde magazijnpick waaronder deze order is geregistreerd.</target>
@@ -1046,6 +1040,18 @@
           <target>Geregistreerde magazijnpick</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page MBG Order Detail - Action OpenRegisteredWarehousePick - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2681095017 - Action 2992098884 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Opens the (still open) warehouse pick that this order was sent from.</source>
+          <target>Opent de (nog openstaande) magazijnpick waarvan deze order is verstuurd.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MBG Order Detail - Action OpenWarehousePick - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2681095017 - Action 2992098884 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Warehouse pick</source>
+          <target>Magazijnpick</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MBG Order Detail - Action OpenWarehousePick - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2681095017 - Action 2723561501 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Test action: resets the order to Created so it is offered to the board warehouse again.</source>
@@ -1364,6 +1370,48 @@
           <target>Geeft het nummer van de uitvoerplaats in het platenmagazijn weer.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page MBG Output Place List - Control Output Place No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 870797026 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Find Warehouse Receipt</source>
+          <target>Magazijnontvangst zoeken</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MBG Receipt Lookup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 870797026 - NamedType 1806300086" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No warehouse receipt could be found for vendor shipment no. %1.</source>
+          <target>Er is geen magazijnontvangst gevonden voor verzendnummer leverancier %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Vendor Shipment No.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MBG Receipt Lookup - NamedType NoReceiptFoundMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 870797026 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <target>Algemeen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MBG Receipt Lookup - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 870797026 - Control 3046574401 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the vendor shipment number. Press Enter to open the warehouse receipt that belongs to this number.</source>
+          <target>Geeft het verzendnummer van de leverancier aan. Druk op Enter om de magazijnontvangst te openen die bij dit nummer hoort.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MBG Receipt Lookup - Control VendorShipmentNoField - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 870797026 - Control 3046574401 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor Shipment No.</source>
+          <target>Verzendnr. leverancier</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MBG Receipt Lookup - Control VendorShipmentNoField - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 870797026 - Action 716231670 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Opens the list of warehouse receipts.</source>
+          <target>Opent de lijst met magazijnontvangsten.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MBG Receipt Lookup - Action WarehouseReceipts - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 870797026 - Action 716231670 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Warehouse Receipts</source>
+          <target>Magazijnontvangsten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page MBG Receipt Lookup - Action WarehouseReceipts - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 626676083 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Plate Warehouse Response</source>
@@ -1721,8 +1769,9 @@
         </trans-unit>
         <trans-unit id="PageExtension 501435884 - Control 3041004085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
           <source>Plate Warehouse</source>
-          <target>Platenmagazijn</target>
+          <target>[NAB: SUGGESTION]Platenmagazijn</target>
           <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension MBG Item Card Ext - Control Grundner - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 501435884 - Control 3743018879 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
@@ -1736,18 +1785,6 @@
           <target>Geeft het platenmagazijn-typenummer (1-4095) van dit artikel weer, gebruikt door het platenmagazijn.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension MBG Item Card Ext - Control Grundner Type No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1356049767 - Control 3056944571 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3940806096">
-          <source>Specifies the second description line of the item.</source>
-          <target>Geeft de tweede omschrijvingsregel van het artikel weer.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension MBG Item Journal Ext - Control Item Description 2 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 2564859205 - Control 3056944571 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2466464261">
-          <source>Specifies the second description line of the item.</source>
-          <target>Geeft de tweede omschrijvingsregel van het artikel weer.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension MBG Item Reclass. Ext - Control Item Description 2 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 528153578 - Control 4186710360 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 886964289">
           <source>Specifies whether one or more lines on this pick go through the Grundner board warehouse.</source>
@@ -1769,8 +1806,9 @@
         </trans-unit>
         <trans-unit id="PageExtension 3110363457 - Action 3041004085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3547390336">
           <source>Plate Warehouse</source>
-          <target>Platenmagazijn</target>
+          <target>[NAB: SUGGESTION]Platenmagazijn</target>
           <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension MBG Whse. Pick Ext - Action Grundner - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3110363457 - Action 3601338150 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3547390336">
@@ -1799,8 +1837,9 @@
         </trans-unit>
         <trans-unit id="PageExtension 3110363457 - Action 64313336 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3547390336">
           <source>Plate Warehouse</source>
-          <target>Platenmagazijn</target>
+          <target>[NAB: SUGGESTION]Platenmagazijn</target>
           <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension MBG Whse. Pick Ext - Action Category_Grundner - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3110363457 - Control 4186710360 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3547390336">
@@ -1850,12 +1889,6 @@
           <target>Platenmagazijn Typenr.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension MBG Item Ext - Field Grundner Type No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2949640589 - Field 3056944571 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 346005766">
-          <source>Description 2</source>
-          <target>Omschrijving 2</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension MBG Item Journal Line Ext - Field Item Description 2 - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1577227772 - Field 4186710360 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809570257">
           <source>Plate Warehouse</source>
@@ -1910,48 +1943,6 @@
           <target>Platenmagazijn Gebruiker</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet MBG User - Property Caption</note>
-        </trans-unit>
-<trans-unit id="Page 870797026 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Find Warehouse Receipt</source>
-          <target>Magazijnontvangst zoeken</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page MBG Receipt Lookup - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 870797026 - NamedType 1806300086" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No warehouse receipt could be found for vendor shipment no. %1.</source>
-          <target>Er is geen magazijnontvangst gevonden voor verzendnummer leverancier %1.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = Vendor Shipment No.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page MBG Receipt Lookup - NamedType NoReceiptFoundMsg</note>
-        </trans-unit>
-        <trans-unit id="Page 870797026 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>General</source>
-          <target>Algemeen</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page MBG Receipt Lookup - Control General - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 870797026 - Control 3046574401 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the vendor shipment number. Press Enter to open the warehouse receipt that belongs to this number.</source>
-          <target>Geeft het verzendnummer van de leverancier aan. Druk op Enter om de magazijnontvangst te openen die bij dit nummer hoort.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page MBG Receipt Lookup - Control VendorShipmentNoField - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 870797026 - Control 3046574401 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Vendor Shipment No.</source>
-          <target>Verzendnr. leverancier</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page MBG Receipt Lookup - Control VendorShipmentNoField - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 870797026 - Action 716231670 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Opens the list of warehouse receipts.</source>
-          <target>Opent de lijst met magazijnontvangsten.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page MBG Receipt Lookup - Action WarehouseReceipts - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 870797026 - Action 716231670 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Warehouse Receipts</source>
-          <target>Magazijnontvangsten</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page MBG Receipt Lookup - Action WarehouseReceipts - Property Caption</note>
         </trans-unit>
       </group>
     </body>
